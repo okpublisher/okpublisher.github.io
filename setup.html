@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" data-l="el">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ξεκινάμε · okpublisher</title>
+<!-- Ελληνικά και αγγλικά (από 29/11/2026): setup.html?lang=en (ή #en). Οι τιμές της φόρμας μένουν ελληνικές (τις διαβάζουν το Sheet και ο Claude)· αλλάζει μόνο ό,τι φαίνεται. -->
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -53,21 +54,24 @@ legend small{font-weight:500;color:var(--mut)}
 .how summary{cursor:pointer;color:var(--v);font-weight:700;font-size:14px;margin-top:8px;width:max-content}
 .how>div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:14px;color:var(--ink)}
 .how p{margin:4px 0}.how ol{margin:6px 0;padding-left:20px}.how li{margin:4px 0}
+[data-l=el] .en,[data-l=en] .el{display:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#lang{font:700 14px Manrope,sans-serif;background:none;border:2px solid #fff;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
 .msub{font-weight:700;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2px}
 </style>
 </head>
 <body>
-<header><a href="./">← okpublisher</a></header>
+<header><a href="./" id="home">← okpublisher</a><button type="button" id="lang" aria-label="Language"><span class="el">English</span><span class="en">Ελληνικά</span></button></header>
 <div class="hero"><div class="in">
-  <h1>Ξεκινάμε!</h1>
-  <p>Πέντε βήματα, μία φορά. Μετά από αυτά, η μόνη σας δουλειά είναι να ανεβάζετε υλικό από το κινητό και να απαντάτε «ΟΚ» σε ένα email τον μήνα.</p>
+  <h1><span class="el">Ξεκινάμε!</span><span class="en">Let’s get started!</span></h1>
+  <p><span class="el">Πέντε βήματα, μία φορά. Μετά από αυτά, η μόνη σας δουλειά είναι να ανεβάζετε υλικό από το κινητό και να απαντάτε «ΟΚ» σε ένα email τον μήνα.</span><span class="en">Five steps, once. After that, all you do is upload material from your phone and reply “OK” to one email a month.</span></p>
 </div></div>
 <main>
 
-<h2>Τα βήματα</h2>
+<h2><span class="el">Τα βήματα</span><span class="en">The steps</span></h2>
 <ol class="steps">
-  <li><b class="n">1</b><div><h3>Στείλτε μας τα στοιχεία σας</h3><p>Με τη φόρμα πιο κάτω: πακέτο, email για τις εγκρίσεις, τι κάνει η επιχείρηση, τι δεν θέλετε να γράφουμε και τα στοιχεία τιμολόγησης.</p></div></li>
-  <li><b class="n">2</b><div><h3>Δώστε μας πρόσβαση στη σελίδα σας</h3>
+  <li><b class="n">1</b><div class="el"><h3>Στείλτε μας τα στοιχεία σας</h3><p>Με τη φόρμα πιο κάτω: πακέτο, email για τις εγκρίσεις, τι κάνει η επιχείρηση, τι δεν θέλετε να γράφουμε και τα στοιχεία τιμολόγησης.</p></div><div class="en"><h3>Send us your details</h3><p>With the form below: plan, email for approvals, what your business does, what you do not want us to write, and your invoicing details.</p></div></li>
+  <li><b class="n">2</b><div class="el"><h3>Δώστε μας πρόσβαση στη σελίδα σας</h3>
     <p>Χρειαζόμαστε τη σελίδα Facebook και το Instagram σας, χωρίς κωδικούς. Τα δίνετε στον επιχειρηματικό λογαριασμό μας στη Meta, και μπορείτε να τα πάρετε πίσω όποτε θέλετε. <b>Αυτό το βήμα γίνεται πιο εύκολα από υπολογιστή.</b></p>
     <ol class="sub">
       <li>Ανοίξτε το <a href="https://business.facebook.com/settings">business.facebook.com/settings</a> (Meta Business Suite → Ρυθμίσεις).</li>
@@ -76,80 +80,96 @@ legend small{font-weight:500;color:var(--mut)}
       <li>Επιλέξτε τη <b>σελίδα Facebook</b> και τον <b>λογαριασμό Instagram</b> σας και δώστε <b>πλήρη έλεγχο</b> (ή τουλάχιστον δημιουργία περιεχομένου και στατιστικά).</li>
     </ol>
     <p class="note">Το Instagram πρέπει να είναι <b>επαγγελματικός</b> λογαριασμός και <b>συνδεδεμένος</b> με τη σελίδα Facebook. Αν δεν έχετε επιχειρηματικό λογαριασμό στη Meta, φτιάχνεται δωρεάν σε 2 λεπτά από το ίδιο link.</p>
-    <p class="note"><b>Θέλετε να το κάνουμε μαζί;</b> Συνδεόμαστε <b>απομακρυσμένα</b> στον υπολογιστή σας και κάνουμε μαζί τα βήματα 2 και 3, <b>χωρίς χρέωση</b>. Τσεκάρετε «Βοήθεια» στη φόρμα πιο κάτω ή γράψτε μας στο <a href="mailto:okpublisher.gr@gmail.com">okpublisher.gr@gmail.com</a>.</p></div></li>
-  <li><b class="n">3</b><div><h3>Φτιάξτε έναν φάκελο στο Google Drive σας</h3>
+    <p class="note"><b>Θέλετε να το κάνουμε μαζί;</b> Συνδεόμαστε <b>απομακρυσμένα</b> στον υπολογιστή σας και κάνουμε μαζί τα βήματα 2 και 3, <b>χωρίς χρέωση</b>. Τσεκάρετε «Βοήθεια» στη φόρμα πιο κάτω ή γράψτε μας στο <a href="mailto:okpublisher.gr@gmail.com">okpublisher.gr@gmail.com</a>.</p></div><div class="en"><h3>Give us access to your page</h3>
+    <p>We need your Facebook Page and your Instagram account, without passwords. You give them to our business portfolio on Meta, and you can take them back whenever you like. <b>This step is easier from a computer.</b></p>
+    <ol class="sub">
+      <li>Open <a href="https://business.facebook.com/settings">business.facebook.com/settings</a> (Meta Business Suite → Settings).</li>
+      <li>Partners → Add → “Give a partner access to your assets”.</li>
+      <li>okpublisher’s Business portfolio ID: <span class="id">501932811646627</span></li>
+      <li>Select your <b>Facebook Page</b> and your <b>Instagram account</b> and give <b>full control</b> (or at least content creation and insights).</li>
+    </ol>
+    <p class="note">Your Instagram must be a <b>professional</b> account and <b>connected</b> to your Facebook Page. If you do not have a business portfolio on Meta, you can create one for free in 2 minutes from the same link.</p>
+    <p class="note"><b>Would you like to do it together?</b> We connect <b>remotely</b> to your computer and do steps 2 and 3 together, <b>free of charge</b>. Tick “Help” in the form below or write to us at <a href="mailto:okpublisher.gr@gmail.com">okpublisher.gr@gmail.com</a>.</p></div></li>
+  <li><b class="n">3</b><div class="el"><h3>Φτιάξτε έναν φάκελο στο Google Drive σας</h3>
     <p>Δώστε του όποιο όνομα θέλετε (π.χ. «Υλικό social») και μοιραστείτε τον με το <b>okpublisher.gr@gmail.com</b> ως <b>Επεξεργαστή</b>. Ο φάκελος μένει δικός σας. Μέσα του φτιάχνουμε μόνοι μας τους υποφακέλους που χρειάζονται, και δεν σβήνουμε ποτέ τίποτα.</p>
-    <p class="fine">Δεν έχετε λογαριασμό Google; Φτιάχνεται δωρεάν. Από το κινητό ανεβάζετε με την εφαρμογή Google Drive: αφήστε την ανοιχτή μέχρι να τελειώσει το ανέβασμα, ειδικά στα βίντεο.</p></div></li>
-  <li><b class="n">4</b><div><h3>Ανεβάστε το πρώτο υλικό</h3>
+    <p class="fine">Δεν έχετε λογαριασμό Google; Φτιάχνεται δωρεάν. Από το κινητό ανεβάζετε με την εφαρμογή Google Drive: αφήστε την ανοιχτή μέχρι να τελειώσει το ανέβασμα, ειδικά στα βίντεο.</p></div><div class="en"><h3>Create a folder in your Google Drive</h3>
+    <p>Give it any name you like (e.g. “Social material”) and share it with <b>okpublisher.gr@gmail.com</b> as <b>Editor</b>. The folder stays yours. Inside it we create the subfolders we need ourselves (their names are in Greek, e.g. «ΕΓΚΡΙΣΗ» = approval, «ΧΡΗΣΙΜΟΠΟΙΗΜΕΝΑ» = used), and we never delete anything.</p>
+    <p class="fine">No Google account? You can create one for free. On your phone, upload with the Google Drive app: keep it open until the upload finishes, especially for videos.</p></div></li>
+  <li><b class="n">4</b><div class="el"><h3>Ανεβάστε το πρώτο υλικό</h3>
     <p>20–40 φωτογραφίες και βίντεο από το κινητό: τον χώρο, τα προϊόντα, τη δουλειά, την ομάδα (με την άδειά τους). Δεν χρειάζεται να είναι τέλεια. Αν έχετε έτοιμα reels, βάλτε τα στον υποφάκελο «REELS ΕΤΟΙΜΑ».</p>
     <p><b>Το λογότυπό σας</b>, σε όποια μορφή το έχετε (PNG, JPG, PDF, SVG, AI, ακόμα και φωτογραφία από το κινητό), βάλτε το σε έναν υποφάκελο «ΛΟΓΟΤΥΠΟ» (αν δεν υπάρχει ακόμα, φτιάξτε τον). Το βάζουμε στα posts και, αν έχει φόντο, το καθαρίζουμε εμείς. Αν το αλλάξετε κάποτε, απλώς ανεβάστε το νέο στον ίδιο υποφάκελο.</p>
     <p class="note">Για το λογότυπο: <b>όχι EPS</b> (αν το έχετε μόνο έτσι, ζητήστε από τον γραφίστα σας PDF ή PNG) και <b>έως 10 MB</b> ανά αρχείο. Το καλύτερο: PNG με διάφανο φόντο, PDF ή SVG.</p>
-    <p class="note">Παιδιά ή πελάτες στις φωτογραφίες; Δεν πειράζει: τα πρόσωπα παιδιών τα θολώνουμε πάντα και ονόματα δεν γράφονται ποτέ. Ό,τι δεν θολώνεται σίγουρα, δεν το χρησιμοποιούμε.</p></div></li>
-  <li><b class="n">5</b><div><h3>Η δωρεάν εβδομάδα και μετά</h3><p>Από το υλικό σας ετοιμάζουμε <b>3 posts και 3 stories</b> και σας τα στέλνουμε για ένα «ΟΚ». Ξεκινάμε μόλις ολοκληρωθεί το σετάρισμα και δημοσιεύονται μέσα σε 7 μέρες. Από την 5η μέρα σάς ρωτάμε με email αν συνεχίζουμε: αν ναι, διαλέγετε πακέτο, πληρώνετε με κάρτα (μέσω viva.com) και <b>ξεκινάμε αμέσως</b>: σε 1–2 μέρες έχετε για «ΟΚ» το πρόγραμμα των επόμενων 30 ημερών. Αν όχι, δεν χρωστάτε τίποτα. Μετά, κάθε περίοδος ξεκινά την ίδια μέρα του μήνα (τη μέρα της πρώτης πληρωμής) και το πρόγραμμά της σας έρχεται σε PDF περίπου μία εβδομάδα πριν. Απαντάτε «ΟΚ» ή γράφετε τι αλλάζει, και δημοσιεύεται μόνο του.</p></div></li>
+    <p class="note">Παιδιά ή πελάτες στις φωτογραφίες; Δεν πειράζει: τα πρόσωπα παιδιών τα θολώνουμε πάντα και ονόματα δεν γράφονται ποτέ. Ό,τι δεν θολώνεται σίγουρα, δεν το χρησιμοποιούμε.</p></div><div class="en"><h3>Upload your first material</h3>
+    <p>20–40 photos and videos from your phone: your space, your products, your work, your team (with their permission). They do not need to be perfect. If you have ready-made reels, put them in the subfolder «REELS ΕΤΟΙΜΑ» (ready-made reels).</p>
+    <p><b>Your logo</b>, in whatever format you have it (PNG, JPG, PDF, SVG, AI, even a photo from your phone): put it in a subfolder «ΛΟΓΟΤΥΠΟ» (logo; create it if it is not there yet). We put it on the posts and, if it has a background, we clean it up ourselves. If you change it one day, just upload the new one to the same subfolder.</p>
+    <p class="note">For the logo: <b>no EPS</b> (if that is all you have, ask your designer for a PDF or PNG) and <b>up to 10 MB</b> per file. Best: PNG with a transparent background, PDF or SVG.</p>
+    <p class="note">Children or customers in the photos? No problem: we always blur children’s faces and never write names. Anything that cannot be blurred reliably, we do not use.</p></div></li>
+  <li><b class="n">5</b><div class="el"><h3>Η δωρεάν εβδομάδα και μετά</h3><p>Από το υλικό σας ετοιμάζουμε <b>3 posts και 3 stories</b> και σας τα στέλνουμε για ένα «ΟΚ». Ξεκινάμε μόλις ολοκληρωθεί το σετάρισμα και δημοσιεύονται μέσα σε 7 μέρες. Από την 5η μέρα σάς ρωτάμε με email αν συνεχίζουμε: αν ναι, διαλέγετε πακέτο, πληρώνετε με κάρτα (μέσω viva.com) και <b>ξεκινάμε αμέσως</b>: σε 1–2 μέρες έχετε για «ΟΚ» το πρόγραμμα των επόμενων 30 ημερών. Αν όχι, δεν χρωστάτε τίποτα. Μετά, κάθε περίοδος ξεκινά την ίδια μέρα του μήνα (τη μέρα της πρώτης πληρωμής) και το πρόγραμμά της σας έρχεται σε PDF περίπου μία εβδομάδα πριν. Απαντάτε «ΟΚ» ή γράφετε τι αλλάζει, και δημοσιεύεται μόνο του.</p></div><div class="en"><h3>The free week, and after</h3><p>From your material we prepare <b>3 posts and 3 stories</b> and send them to you for an “OK”. We start as soon as the setup is complete, and they are published within 7 days. From day 5 we ask you by email whether to continue: if yes, you choose a plan, pay by card (via viva.com) and <b>we start right away</b>: within 1–2 days you have the programme for the next 30 days for your “OK”. If not, you owe nothing. After that, each period starts on the same day of the month (the day of your first payment) and its programme comes to you as a PDF about a week before. You reply “OK” or write what to change, and it is published automatically.</p></div></li>
 </ol>
 
-<h2 id="form">Η φόρμα σεταρίσματος</h2>
-<p class="fine">Η συνεργασία ξεκινά αφού συμφωνήσουμε γραπτά τους όρους και τη σύμβαση επεξεργασίας δεδομένων. Τα στοιχεία σας τα χρησιμοποιούμε μόνο για τη συνεργασία μας (<a href="privacy.html">πολιτική απορρήτου</a>).</p>
-<p class="note" id="pre" hidden>Συμπληρώσαμε ό,τι μας είχατε ήδη στείλει. Ελέγξτε τα και συμπληρώστε τα υπόλοιπα.</p>
+<h2 id="form"><span class="el">Η φόρμα σεταρίσματος</span><span class="en">The setup form</span></h2>
+<p class="fine"><span class="el">Η συνεργασία ξεκινά αφού συμφωνήσουμε γραπτά τους όρους και τη σύμβαση επεξεργασίας δεδομένων. Τα στοιχεία σας τα χρησιμοποιούμε μόνο για τη συνεργασία μας (<a href="privacy.html">πολιτική απορρήτου</a>).</span><span class="en">We start working together once we have agreed the terms and the data processing agreement in writing. We use your details only for our work together (<a href="privacy.html#en">privacy policy</a>).</span></p>
+<p class="note" id="pre" hidden><span class="el">Συμπληρώσαμε ό,τι μας είχατε ήδη στείλει. Ελέγξτε τα και συμπληρώστε τα υπόλοιπα.</span><span class="en">We have filled in what you already sent us. Please check it and fill in the rest.</span></p>
 <form id="f" novalidate>
-  <div><label for="s-biz">Επιχείρηση (όπως θέλετε να φαίνεται)</label><input id="s-biz" name="business" required autocomplete="organization"></div>
-  <div><label for="s-name">Υπεύθυνος επικοινωνίας</label><input id="s-name" name="name" required autocomplete="name"></div>
-  <div><label for="s-email">Email για εγκρίσεις και αναφορές</label><input id="s-email" name="email" type="email" required autocomplete="email"></div>
-  <div><label for="s-appr">Άλλα email που μπορούν να εγκρίνουν <small>(προαιρετικό)</small></label><input id="s-appr" name="approvers" placeholder="με κόμμα"></div>
-  <div><label for="s-plan">Πακέτο</label><select id="s-plan" name="plan"><option>Βασικό · 2 posts + 2 stories την εβδομάδα · €150</option><option>Μεσαίο · 4 posts + 4 stories την εβδομάδα · €250</option><option>Καθημερινό · 7 posts + 7 stories την εβδομάδα · €400</option></select></div>
-  <div><label for="s-phone">Τηλέφωνα που θα γράφουμε στα posts <small>(προαιρετικό)</small></label><input id="s-phone" name="phones" type="tel" placeholder="π.χ. 2310 000000, 690 0000000"></div>
-  <div><label for="s-fb">Σελίδα Facebook</label><input id="s-fb" name="facebook" placeholder="facebook.com/…"></div>
+  <div><label for="s-biz"><span class="el">Επιχείρηση (όπως θέλετε να φαίνεται)</span><span class="en">Business (as you want it to appear)</span></label><input id="s-biz" name="business" required autocomplete="organization"></div>
+  <div><label for="s-name"><span class="el">Υπεύθυνος επικοινωνίας</span><span class="en">Contact person</span></label><input id="s-name" name="name" required autocomplete="name"></div>
+  <div><label for="s-email"><span class="el">Email για εγκρίσεις και αναφορές</span><span class="en">Email for approvals and reports</span></label><input id="s-email" name="email" type="email" required autocomplete="email"></div>
+  <div><label for="s-appr"><span class="el">Άλλα email που μπορούν να εγκρίνουν <small>(προαιρετικό)</small></span><span class="en">Other emails that can approve <small>(optional)</small></span></label><input id="s-appr" name="approvers" placeholder="με κόμμα" data-en="separated by commas"></div>
+  <div><label for="s-plan"><span class="el">Πακέτο</span><span class="en">Plan</span></label><select id="s-plan" name="plan"><option value="Βασικό · 2 posts + 2 stories την εβδομάδα · €150" data-en="Basic · 2 posts + 2 stories a week · €150">Βασικό · 2 posts + 2 stories την εβδομάδα · €150</option><option value="Μεσαίο · 4 posts + 4 stories την εβδομάδα · €250" data-en="Standard · 4 posts + 4 stories a week · €250">Μεσαίο · 4 posts + 4 stories την εβδομάδα · €250</option><option value="Καθημερινό · 7 posts + 7 stories την εβδομάδα · €400" data-en="Daily · 7 posts + 7 stories a week · €400">Καθημερινό · 7 posts + 7 stories την εβδομάδα · €400</option></select></div>
+  <div><label for="s-phone"><span class="el">Τηλέφωνα που θα γράφουμε στα posts <small>(προαιρετικό)</small></span><span class="en">Phone numbers to show on posts <small>(optional)</small></span></label><input id="s-phone" name="phones" type="tel" placeholder="π.χ. 2310 000000, 690 0000000" data-en="e.g. 2310 000000, 690 0000000"></div>
+  <div><label for="s-fb"><span class="el">Σελίδα Facebook</span><span class="en">Facebook Page</span></label><input id="s-fb" name="facebook" placeholder="facebook.com/…"></div>
   <div><label for="s-ig">Instagram</label><input id="s-ig" name="instagram" placeholder="@"></div>
-  <div class="w"><label for="s-web">Ιστοσελίδα <small>(προαιρετικό · από εκεί παίρνουμε χρώματα, γραμματοσειρές και ύφος)</small></label><input id="s-web" name="site_url" inputmode="url" autocomplete="url" placeholder="π.χ. www.epixeirisi.gr"></div>
-  <div class="w"><label for="s-shop">Διεύθυνση καταστήματος <small>(οδός, αριθμός, ΤΚ, πόλη · αν σας βρίσκουν σε φυσικό χώρο)</small></label><input id="s-shop" name="shop_address" autocomplete="street-address"></div>
-  <div class="w"><label for="s-addr">Περιοχή <small>(για τα posts και τα hashtags περιοχής, π.χ. Καλαμαριά)</small></label><input id="s-addr" name="address"></div>
-  <div class="w"><label for="s-about">Τι κάνει η επιχείρηση; Βασικές υπηρεσίες ή προϊόντα</label><textarea id="s-about" name="about" required></textarea></div>
-  <div class="w"><label for="s-rules">Τι ΔΕΝ θέλετε να γράφουμε; <small>(κανόνες του κλάδου, λέξεις, θέματα)</small></label><textarea id="s-rules" name="rules"></textarea></div>
-  <div class="w"><label for="s-rev">Σύνδεσμος για τις κριτικές σας στο Google <small>(προαιρετικό)</small></label><input id="s-rev" name="reviews" placeholder="https://g.page/r/…/review">
-    <details class="how"><summary>Πώς το βρίσκω;</summary><div><p>Είναι ο σύνδεσμος που ανοίγει κατευθείαν τη φόρμα κριτικής της επιχείρησής σας. Μοιάζει με <b>https://g.page/r/…/review</b>. Χρειάζεστε τον λογαριασμό Google που διαχειρίζεται την επιχείρηση στο Google.</p><ol><li><b>Υπολογιστής:</b> συνδεθείτε με αυτόν τον λογαριασμό, ψάξτε στο Google το όνομα της επιχείρησής σας και πατήστε «Ζητήστε κριτικές». Αντιγράψτε τον σύνδεσμο.</li><li><b>Κινητό (Χάρτες Google):</b> με τον ίδιο λογαριασμό, πατήστε τη φωτογραφία σας πάνω δεξιά → «Τα προφίλ επιχείρησής σας» → η επιχείρηση → «Λάβετε περισσότερες κριτικές» (στις Κριτικές ή στους Πελάτες) → αντιγραφή.</li></ol><p>Όχι το «Κοινοποίηση» των Χαρτών: ανοίγει το προφίλ, όχι τη φόρμα κριτικής. Αν δεν τα καταφέρετε, αφήστε το κενό: το προσθέτετε όποτε θέλετε από τον λογαριασμό σας.</p></div></details></div>
-  <fieldset class="w"><legend>Ώρες δημοσίευσης</legend>
-    <label class="opt"><input type="radio" name="times" value="αυτόματες" checked> Αυτόματες: όταν είναι online οι περισσότεροι ακόλουθοί σας (προτείνεται)</label>
-    <label class="opt"><input type="radio" name="times" value="δικές μου"> Δικές μου ώρες:&nbsp;<input name="times_custom" style="min-height:0;padding:6px 10px;width:auto;flex:1" placeholder="π.χ. posts 19:00, stories 10:00"></label>
+  <div class="w"><label for="s-web"><span class="el">Ιστοσελίδα <small>(προαιρετικό · από εκεί παίρνουμε χρώματα, γραμματοσειρές και ύφος)</small></span><span class="en">Website <small>(optional · we take colours, fonts and style from it)</small></span></label><input id="s-web" name="site_url" inputmode="url" autocomplete="url" placeholder="π.χ. www.epixeirisi.gr" data-en="e.g. www.mybusiness.com"></div>
+  <div class="w"><label for="s-shop"><span class="el">Διεύθυνση καταστήματος <small>(οδός, αριθμός, ΤΚ, πόλη · αν σας βρίσκουν σε φυσικό χώρο)</small></span><span class="en">Shop address <small>(street, number, postcode, city · if customers visit you in person)</small></span></label><input id="s-shop" name="shop_address" autocomplete="street-address"></div>
+  <div class="w"><label for="s-addr"><span class="el">Περιοχή <small>(για τα posts και τα hashtags περιοχής, π.χ. Καλαμαριά)</small></span><span class="en">Area <small>(for posts and local hashtags, e.g. Kalamaria)</small></span></label><input id="s-addr" name="address"></div>
+  <div class="w"><label for="s-about"><span class="el">Τι κάνει η επιχείρηση; Βασικές υπηρεσίες ή προϊόντα</span><span class="en">What does your business do? Main services or products</span></label><textarea id="s-about" name="about" required></textarea></div>
+  <div class="w"><label for="s-rules"><span class="el">Τι ΔΕΝ θέλετε να γράφουμε; <small>(κανόνες του κλάδου, λέξεις, θέματα)</small></span><span class="en">What do you NOT want us to write? <small>(industry rules, words, topics)</small></span></label><textarea id="s-rules" name="rules"></textarea></div>
+  <div class="w"><label for="s-rev"><span class="el">Σύνδεσμος για τις κριτικές σας στο Google <small>(προαιρετικό)</small></span><span class="en">Link to your Google reviews <small>(optional)</small></span></label><input id="s-rev" name="reviews" placeholder="https://g.page/r/…/review">
+    <details class="how el"><summary>Πώς το βρίσκω;</summary><div><p>Είναι ο σύνδεσμος που ανοίγει κατευθείαν τη φόρμα κριτικής της επιχείρησής σας. Μοιάζει με <b>https://g.page/r/…/review</b>. Χρειάζεστε τον λογαριασμό Google που διαχειρίζεται την επιχείρηση στο Google.</p><ol><li><b>Υπολογιστής:</b> συνδεθείτε με αυτόν τον λογαριασμό, ψάξτε στο Google το όνομα της επιχείρησής σας και πατήστε «Ζητήστε κριτικές». Αντιγράψτε τον σύνδεσμο.</li><li><b>Κινητό (Χάρτες Google):</b> με τον ίδιο λογαριασμό, πατήστε τη φωτογραφία σας πάνω δεξιά → «Τα προφίλ επιχείρησής σας» → η επιχείρηση → «Λάβετε περισσότερες κριτικές» (στις Κριτικές ή στους Πελάτες) → αντιγραφή.</li></ol><p>Όχι το «Κοινοποίηση» των Χαρτών: ανοίγει το προφίλ, όχι τη φόρμα κριτικής. Αν δεν τα καταφέρετε, αφήστε το κενό: το προσθέτετε όποτε θέλετε από τον λογαριασμό σας.</p></div></details><details class="how en"><summary>How do I find it?</summary><div><p>It is the link that opens your business’s review form directly. It looks like <b>https://g.page/r/…/review</b>. You need the Google account that manages your business on Google.</p><ol><li><b>Computer:</b> sign in with that account, search Google for your business name and click “Ask for reviews”. Copy the link.</li><li><b>Phone (Google Maps):</b> with the same account, tap your photo top right → “Your business profiles” → your business → “Get more reviews” (under Reviews or Customers) → copy.</li></ol><p>Not Maps’ “Share”: that opens the profile, not the review form. If you cannot find it, leave it empty: you can add it any time from your account.</p></div></details></div>
+  <fieldset class="w"><legend><span class="el">Ώρες δημοσίευσης</span><span class="en">Posting times</span></legend>
+    <label class="opt"><input type="radio" name="times" value="αυτόματες" checked> <span class="el">Αυτόματες: όταν είναι online οι περισσότεροι ακόλουθοί σας (προτείνεται)</span><span class="en">Automatic: when most of your followers are online (recommended)</span></label>
+    <label class="opt"><input type="radio" name="times" value="δικές μου"> <span class="el">Δικές μου ώρες:&nbsp;</span><span class="en">My own times:&nbsp;</span><input name="times_custom" style="min-height:0;padding:6px 10px;width:auto;flex:1" placeholder="π.χ. posts 19:00, stories 10:00" data-en="e.g. posts 19:00, stories 10:00"></label>
   </fieldset>
-  <fieldset class="w"><legend>Έτοιμα reels (αν μας δίνετε)</legend>
-    <label class="opt"><input type="radio" name="reels" value="στις θέσεις των reels" checked> Στη θέση των δικών μας reels, ό,τι περισσεύει τον επόμενο μήνα</label>
-    <label class="opt"><input type="radio" name="reels" value="όλα μέσα στον μήνα"> Όλα μέσα στον ίδιο μήνα, με περισσότερες δημοσιεύσεις</label>
+  <fieldset class="w"><legend><span class="el">Έτοιμα reels (αν μας δίνετε)</span><span class="en">Ready-made reels (if you give us any)</span></legend>
+    <label class="opt"><input type="radio" name="reels" value="στις θέσεις των reels" checked> <span class="el">Στη θέση των δικών μας reels, ό,τι περισσεύει τον επόμενο μήνα</span><span class="en">In the place of our own reels; anything left over goes to next month</span></label>
+    <label class="opt"><input type="radio" name="reels" value="όλα μέσα στον μήνα"> <span class="el">Όλα μέσα στον ίδιο μήνα, με περισσότερες δημοσιεύσεις</span><span class="en">All in the same month, with more posts</span></label>
   </fieldset>
-  <fieldset class="w"><legend>Μουσική <small>(ορχηστρική, με άδεια για εμπορική χρήση · αλλάζει όποτε θέλετε από τον λογαριασμό σας)</small></legend>
-    <div class="msub">Ύφος</div>
-    <label class="opt"><input type="radio" name="music" value="αφήστε το σε εμάς" checked> Αφήστε το σε εμάς: ταιριάζουμε τη μουσική στον κλάδο σας</label>
-    <label class="opt"><input type="radio" name="music" value="Ήρεμη"> Ήρεμη, χαλαρή</label>
-    <label class="opt"><input type="radio" name="music" value="Ζωντανή"> Ζωντανή, με ρυθμό</label>
-    <label class="opt"><input type="radio" name="music" value="Κομψή"> Κομψή, εκλεπτυσμένη</label>
-    <label class="opt"><input type="radio" name="music" value="Χαρούμενη"> Χαρούμενη, παιχνιδιάρικη</label>
-    <label class="opt"><input type="radio" name="music" value="Χωρίς μουσική"> Χωρίς μουσική στα reels</label>
-    <div class="msub">Στα stories</div>
-    <label class="opt"><input type="radio" name="music_stories" value="Ναι" checked> Ναι, με μουσική στο ίδιο ύφος</label>
-    <label class="opt"><input type="radio" name="music_stories" value="Όχι"> Όχι, μόνο η εικόνα</label>
+  <fieldset class="w"><legend><span class="el">Μουσική <small>(ορχηστρική, με άδεια για εμπορική χρήση · αλλάζει όποτε θέλετε από τον λογαριασμό σας)</small></span><span class="en">Music <small>(instrumental, licensed for commercial use · change it any time from your account)</small></span></legend>
+    <div class="msub"><span class="el">Ύφος</span><span class="en">Style</span></div>
+    <label class="opt"><input type="radio" name="music" value="αφήστε το σε εμάς" checked> <span class="el">Αφήστε το σε εμάς: ταιριάζουμε τη μουσική στον κλάδο σας</span><span class="en">Leave it to us: we match the music to your industry</span></label>
+    <label class="opt"><input type="radio" name="music" value="Ήρεμη"> <span class="el">Ήρεμη, χαλαρή</span><span class="en">Calm, relaxed</span></label>
+    <label class="opt"><input type="radio" name="music" value="Ζωντανή"> <span class="el">Ζωντανή, με ρυθμό</span><span class="en">Lively, upbeat</span></label>
+    <label class="opt"><input type="radio" name="music" value="Κομψή"> <span class="el">Κομψή, εκλεπτυσμένη</span><span class="en">Elegant, refined</span></label>
+    <label class="opt"><input type="radio" name="music" value="Χαρούμενη"> <span class="el">Χαρούμενη, παιχνιδιάρικη</span><span class="en">Cheerful, playful</span></label>
+    <label class="opt"><input type="radio" name="music" value="Χωρίς μουσική"> <span class="el">Χωρίς μουσική στα reels</span><span class="en">No music on reels</span></label>
+    <div class="msub"><span class="el">Στα stories</span><span class="en">On stories</span></div>
+    <label class="opt"><input type="radio" name="music_stories" value="Ναι" checked> <span class="el">Ναι, με μουσική στο ίδιο ύφος</span><span class="en">Yes, with music in the same style</span></label>
+    <label class="opt"><input type="radio" name="music_stories" value="Όχι"> <span class="el">Όχι, μόνο η εικόνα</span><span class="en">No, just the image</span></label>
   </fieldset>
 
-  <fieldset class="w"><legend>Λογότυπο και χρώματα</legend>
-    <label class="opt"><input type="checkbox" name="logo" value="ναι"> Θα ανεβάσω το λογότυπο (και οδηγίες brand, αν έχω) στον υποφάκελο «ΛΟΓΟΤΥΠΟ» του φακέλου Drive (PNG, JPG, PDF, SVG, AI· όχι EPS· έως 10 MB)</label>
+  <fieldset class="w"><legend><span class="el">Λογότυπο και χρώματα</span><span class="en">Logo and colours</span></legend>
+    <label class="opt"><input type="checkbox" name="logo" value="ναι"> <span class="el">Θα ανεβάσω το λογότυπο (και οδηγίες brand, αν έχω) στον υποφάκελο «ΛΟΓΟΤΥΠΟ» του φακέλου Drive (PNG, JPG, PDF, SVG, AI· όχι EPS· έως 10 MB)</span><span class="en">I will upload my logo (and brand guidelines, if I have any) to the «ΛΟΓΟΤΥΠΟ» (logo) subfolder of the Drive folder (PNG, JPG, PDF, SVG, AI; no EPS; up to 10 MB)</span></label>
   </fieldset>
-  <fieldset class="w"><legend>Στοιχεία τιμολόγησης <small>(για το παραστατικό κάθε μήνα)</small></legend>
+  <fieldset class="w"><legend><span class="el">Στοιχεία τιμολόγησης <small>(για το παραστατικό κάθε μήνα)</small></span><span class="en">Invoicing details <small>(for the monthly invoice · Greek tax details)</small></span></legend>
     <div class="bill">
-      <div class="w"><label for="s-bname">Επωνυμία</label><input id="s-bname" name="bill_name" required autocomplete="organization"></div>
-      <div><label for="s-afm">ΑΦΜ</label><input id="s-afm" name="bill_afm" required inputmode="numeric" maxlength="20" placeholder="9 ψηφία"></div>
-      <div><label for="s-doy">ΔΟΥ</label><input id="s-doy" name="bill_doy" required></div>
-      <div class="w"><label for="s-baddr">Διεύθυνση έδρας <small>(οδός, αριθμός, ΤΚ, πόλη)</small></label><input id="s-baddr" name="bill_address" required autocomplete="street-address"></div>
+      <div class="w"><label for="s-bname"><span class="el">Επωνυμία</span><span class="en">Company name</span></label><input id="s-bname" name="bill_name" required autocomplete="organization"></div>
+      <div><label for="s-afm"><span class="el">ΑΦΜ</span><span class="en">VAT number (ΑΦΜ)</span></label><input id="s-afm" name="bill_afm" required inputmode="numeric" maxlength="20" placeholder="9 ψηφία" data-en="9 digits"></div>
+      <div><label for="s-doy"><span class="el">ΔΟΥ</span><span class="en">Tax office (ΔΟΥ)</span></label><input id="s-doy" name="bill_doy" required></div>
+      <div class="w"><label for="s-baddr"><span class="el">Διεύθυνση έδρας <small>(οδός, αριθμός, ΤΚ, πόλη)</small></span><span class="en">Registered address <small>(street, number, postcode, city)</small></span></label><input id="s-baddr" name="bill_address" required autocomplete="street-address"></div>
     </div>
+    <p class="fine en">Not registered for VAT in Greece? Write to us at <a href="mailto:okpublisher.gr@gmail.com">okpublisher.gr@gmail.com</a> before sending the form.</p>
   </fieldset>
-  <fieldset class="w"><legend>Βοήθεια</legend>
-    <label class="opt"><input type="checkbox" name="help_remote" value="ναι"> <span>Θέλω να κάνουμε μαζί την πρόσβαση στη σελίδα και τον φάκελο Drive με <b>απομακρυσμένη σύνδεση</b> στον υπολογιστή μου, χωρίς χρέωση. Θα σας γράψουμε για μέρα, ώρα και πώς θα συνδεθούμε.</span></label>
+  <fieldset class="w"><legend><span class="el">Βοήθεια</span><span class="en">Help</span></legend>
+    <label class="opt"><input type="checkbox" name="help_remote" value="ναι"> <span class="el">Θέλω να κάνουμε μαζί την πρόσβαση στη σελίδα και τον φάκελο Drive με <b>απομακρυσμένη σύνδεση</b> στον υπολογιστή μου, χωρίς χρέωση. Θα σας γράψουμε για μέρα, ώρα και πώς θα συνδεθούμε.</span><span class="en">I would like to set up access to my page and the Drive folder together, with <b>remote access</b> to my computer, free of charge. We will write to you about a day, a time and how we will connect.</span></label>
   </fieldset>
-  <div class="w"><label for="s-msg">Κάτι άλλο που πρέπει να ξέρουμε; <small>(προαιρετικό)</small></label><textarea id="s-msg" name="message"></textarea></div>
-  <fieldset class="w"><legend>Όροι</legend>
-    <label class="opt"><input type="checkbox" name="terms" value="v9-2026-11-27" required> <span>Αποδέχομαι τους <a href="terms.html" target="_blank" rel="noopener">Όρους υπηρεσίας και τη Σύμβαση επεξεργασίας δεδομένων</a> (έκδοση 9, 27/11/2026). Ισχύουν και για τη δωρεάν εβδομάδα (<a href="terms.html#a4" target="_blank" rel="noopener">Α.4</a>).</span></label>
+  <div class="w"><label for="s-msg"><span class="el">Κάτι άλλο που πρέπει να ξέρουμε; <small>(προαιρετικό)</small></span><span class="en">Anything else we should know? <small>(optional)</small></span></label><textarea id="s-msg" name="message"></textarea></div>
+  <fieldset class="w"><legend><span class="el">Όροι</span><span class="en">Terms</span></legend>
+    <label class="opt"><input type="checkbox" name="terms" value="v9-2026-11-27" required> <span class="el">Αποδέχομαι τους <a href="terms.html" target="_blank" rel="noopener">Όρους υπηρεσίας και τη Σύμβαση επεξεργασίας δεδομένων</a> (έκδοση 9, 27/11/2026). Ισχύουν και για τη δωρεάν εβδομάδα (<a href="terms.html#a4" target="_blank" rel="noopener">Α.4</a>).</span><span class="en">I accept the <a href="terms.html#en" target="_blank" rel="noopener">Terms of service and the Data processing agreement</a> (version 9, 27/11/2026; English translation, the Greek text applies). They also apply to the free week (<a href="terms.html#en-a4" target="_blank" rel="noopener">A.4</a>).</span></label>
   </fieldset>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div class="w"><button type="submit">Αποστολή</button><span id="msg" role="status"></span></div>
+  <div class="w"><button type="submit"><span class="el">Αποστολή</span><span class="en">Send</span></button><span id="msg" role="status"></span></div>
 </form>
-<p class="fine">Στα αγγλικά; Γράψτε μας στο <a href="mailto:okpublisher.gr@gmail.com">okpublisher.gr@gmail.com</a>.</p>
+<p class="fine el">Στα αγγλικά; Πατήστε «English» πάνω δεξιά.</p><p class="fine en">In Greek? Tap “Ελληνικά” at the top right.</p>
 </main>
 <script>
 {
@@ -161,6 +181,23 @@ const afmOk = a => { if (!/^\d{9}$/.test(a) || a === '000000000') return false; 
 const ref = (q => /^[a-z0-9]{4,10}$/.test(q) ? q : '')((new URLSearchParams(location.search).get('p') || '').trim().toLowerCase());
 const btn = f.querySelector('button[type="submit"]');
 const HELP_TAG = '[Θέλει απομακρυσμένη βοήθεια]';
+// Γλώσσα: ?lang=en ή #en (σύνδεσμος της αγγλικής απάντησης / του διαχειριστικού), αλλιώς ό,τι διάλεξε στο site, αλλιώς ελληνικά.
+// Αλλάζει μόνο ό,τι φαίνεται (κείμενα, placeholders, επιλογές)· οι τιμές της φόρμας μένουν ελληνικές. Στέλνεται ως lang.
+const q0 = new URLSearchParams(location.search);
+let L = q0.get('lang') === 'en' || /(^#|&)en(&|$)/.test(location.hash) ? 'en' : q0.get('lang') === 'el' ? 'el' : '';
+if (!L) { try { L = localStorage.getItem('okp-lang') === 'en' ? 'en' : 'el'; } catch (e) { L = 'el'; } }
+const tr = (el, en) => L === 'en' ? en : el;
+const setLang = (l, save) => {
+  L = l;
+  document.documentElement.dataset.l = l; document.documentElement.lang = l;
+  document.title = tr('Ξεκινάμε · okpublisher', 'Get started · okpublisher');
+  document.getElementById('home').href = l === 'en' ? './#en' : './';
+  f.querySelectorAll('[placeholder]').forEach(el => { if (!el.dataset.el) el.dataset.el = el.placeholder; if (el.dataset.en) el.placeholder = l === 'en' ? el.dataset.en : el.dataset.el; });
+  Array.from(f.elements.plan.options).forEach(o => { if (!o.dataset.el) o.dataset.el = o.text; o.text = l === 'en' ? o.dataset.en : o.dataset.el; });
+  if (save) { try { localStorage.setItem('okp-lang', l); } catch (e) { /* χωρίς αποθήκευση */ } }
+};
+setLang(L);
+document.getElementById('lang').addEventListener('click', () => setLang(L === 'en' ? 'el' : 'en', true));
 // Προσυμπληρωμένη φόρμα (σύνδεσμος από το email μας ή από το διαχειριστικό): setup.html#d=<base64url JSON>
 // { b: επιχείρηση, n: όνομα, e: email, p: πακέτο, s: Instagram/Facebook }. Ό,τι είναι μετά το # δεν φεύγει ποτέ προς server.
 (() => {
@@ -172,14 +209,14 @@ const HELP_TAG = '[Θέλει απομακρυσμένη βοήθεια]';
     while (s.length % 4) s += '=';
     o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0))));
   } catch (e) { o = null; }
-  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* μένει όπως είναι */ }
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* μένει όπως είναι */ }   // κρατά το ?lang=
   if (!o || typeof o !== 'object') return;
   let n = 0;
   const set = (name, v) => { const el = f.elements[name]; v = String(v == null ? '' : v).trim().slice(0, 300); if (el && v && !el.value) { el.value = v; n++; } };
   set('business', o.b); set('name', o.n); set('email', o.e);
   const so = String(o.s || '').trim();
   if (/instagram\.com|^@/i.test(so)) set('instagram', so); else if (/facebook\.com|fb\.com|fb\.me/i.test(so)) set('facebook', so);
-  const opt = o.p && Array.from(f.elements.plan.options).find(x => x.text.split(' ')[0] === String(o.p));
+  const opt = o.p && Array.from(f.elements.plan.options).find(x => x.value.split(' ')[0] === String(o.p));
   if (opt) { f.elements.plan.value = opt.value; n++; }
   if (n) document.getElementById('pre').hidden = false;
 })();
@@ -187,31 +224,32 @@ f.addEventListener('submit', async ev => {
   ev.preventDefault();
   if (btn.disabled) return;   // διπλό πάτημα: μία αποστολή
   const d = Object.fromEntries(new FormData(f).entries());
-  if (!d.business || !d.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) || !d.about) { msg.textContent = 'Συμπληρώστε επιχείρηση, υπεύθυνο, σωστό email και τι κάνει η επιχείρηση.'; return; }
+  if (!d.business || !d.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) || !d.about) { msg.textContent = tr('Συμπληρώστε επιχείρηση, υπεύθυνο, σωστό email και τι κάνει η επιχείρηση.', 'Please fill in business, contact person, a valid email and what the business does.'); return; }
   const afm = String(d.bill_afm || '').replace(/[\s.\-]/g, '').replace(/^(EL|GR)/i, '');
-  if (!d.bill_name || !d.bill_doy || !d.bill_address || !afm) { msg.textContent = 'Συμπληρώστε τα στοιχεία τιμολόγησης: επωνυμία, ΑΦΜ, ΔΟΥ και διεύθυνση.'; return; }
-  if (!afmOk(afm)) { msg.textContent = 'Ο ΑΦΜ δεν φαίνεται σωστός (9 ψηφία). Ελέγξτε τον, παρακαλούμε.'; return; }
+  if (!d.bill_name || !d.bill_doy || !d.bill_address || !afm) { msg.textContent = tr('Συμπληρώστε τα στοιχεία τιμολόγησης: επωνυμία, ΑΦΜ, ΔΟΥ και διεύθυνση.', 'Please fill in the invoicing details: company name, VAT number (ΑΦΜ), tax office (ΔΟΥ) and address.'); return; }
+  if (!afmOk(afm)) { msg.textContent = tr('Ο ΑΦΜ δεν φαίνεται σωστός (9 ψηφία). Ελέγξτε τον, παρακαλούμε.', 'The VAT number (ΑΦΜ) does not look right (9 digits). Please check it.'); return; }
   d.bill_afm = afm;
-  if (!d.terms) { msg.textContent = 'Για να ξεκινήσουμε, χρειάζεται να αποδεχτείτε τους όρους (τετραγωνάκι «Όροι»).'; return; }
+  if (!d.terms) { msg.textContent = tr('Για να ξεκινήσουμε, χρειάζεται να αποδεχτείτε τους όρους (τετραγωνάκι «Όροι»).', 'To get started, please accept the terms (the “Terms” box).'); return; }
   if (d.website) return;
   const help = d.help_remote === 'ναι';
   delete d.help_remote;
   if (help) d.message = (HELP_TAG + ' ' + (d.message || '')).trim();   // ίδιο κείμενο με το Form.gs (καμία νέα στήλη)
-  d.type = 'setup'; d.lang = 'el';
+  d.type = 'setup'; d.lang = L === 'en' ? 'en' : 'el';
   if (ref) d.ref = ref;
   if (d.site_url) {   // ιστοσελίδα: με https:// αν λείπει· αν δεν μοιάζει με διεύθυνση, ζητάμε διόρθωση
     let w = d.site_url.trim().replace(/\s+/g, '');
     if (!/^https?:\/\//i.test(w)) w = 'https://' + w.replace(/^\/+/, '');
-    if (!/^https?:\/\/[^\/\s?#]+\.[^\/\s?#]{2,}/i.test(w)) { msg.textContent = 'Η ιστοσελίδα δεν φαίνεται σωστή (π.χ. www.epixeirisi.gr). Διορθώστε τη ή αφήστε την κενή.'; return; }
+    if (!/^https?:\/\/[^\/\s?#]+\.[^\/\s?#]{2,}/i.test(w)) { msg.textContent = tr('Η ιστοσελίδα δεν φαίνεται σωστή (π.χ. www.epixeirisi.gr). Διορθώστε τη ή αφήστε την κενή.', 'The website does not look right (e.g. www.mybusiness.com). Please correct it or leave it empty.'); return; }
     d.site_url = w;
   }
-  msg.textContent = 'Αποστολή…';
+  msg.textContent = tr('Αποστολή…', 'Sending…');
   btn.disabled = true;
   try {
     await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
-    f.reset();
-    msg.textContent = help ? 'Ευχαριστούμε! Θα σας γράψουμε για να κανονίσουμε την απομακρυσμένη σύνδεση.' : 'Ευχαριστούμε! Θα σας γράψουμε για τα επόμενα βήματα.';
-  } catch (e) { msg.textContent = 'Δεν στάλθηκε: γράψτε μας στο okpublisher.gr@gmail.com.'; }
+    f.reset(); setLang(L);
+    msg.textContent = help ? tr('Ευχαριστούμε! Θα σας γράψουμε για να κανονίσουμε την απομακρυσμένη σύνδεση.', 'Thank you! We will write to you to arrange the remote session.')
+      : tr('Ευχαριστούμε! Θα σας γράψουμε για τα επόμενα βήματα.', 'Thank you! We will write to you about the next steps.');
+  } catch (e) { msg.textContent = tr('Δεν στάλθηκε: γράψτε μας στο okpublisher.gr@gmail.com.', 'Not sent: please write to us at okpublisher.gr@gmail.com.'); }
   finally { btn.disabled = false; }
 });
 }

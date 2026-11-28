@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" data-l="el">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,57 +55,72 @@ legend small{font-weight:500;color:var(--mut)}
 .ben b{display:block;font:800 18px/1.25 "M PLUS Rounded 1c",sans-serif;margin-bottom:4px}
 .ben span{color:var(--mut)}
 @media(max-width:600px){.ben{grid-template-columns:1fr}}
+[data-l=el] .en,[data-l=en] .el{display:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#lang{font:700 14px Manrope,sans-serif;background:none;border:2px solid #fff;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
 .cta{display:inline-block;margin-top:18px;background:var(--y);color:var(--ink);font-weight:800;text-decoration:none;border-radius:999px;padding:12px 22px}
 </style>
 </head>
 <body>
-<header><a href="./">← okpublisher</a></header>
+<header><a href="./" id="home">← okpublisher</a><button type="button" id="lang" aria-label="Language"><span class="el">English</span><span class="en">Ελληνικά</span></button></header>
 <div class="hero"><div class="in">
-  <h1>Για agencies και freelancers</h1>
-  <p>Αναλάβετε περισσότερους πελάτες στα social, χωρίς περισσότερη δουλειά. Εμείς φτιάχνουμε και δημοσιεύουμε. Εσείς κρατάτε τον πελάτη, τη στρατηγική και ένα ΟΚ τον μήνα.</p>
-  <a class="cta" href="#form">Αίτηση συνεργασίας</a>
+  <h1><span class="el">Για agencies και freelancers</span><span class="en">For agencies and freelancers</span></h1>
+  <p><span class="el">Αναλάβετε περισσότερους πελάτες στα social, χωρίς περισσότερη δουλειά. Εμείς φτιάχνουμε και δημοσιεύουμε. Εσείς κρατάτε τον πελάτη, τη στρατηγική και ένα ΟΚ τον μήνα.</span><span class="en">Take on more social media clients, without more work. We create and publish. You keep the client, the strategy and one OK a month.</span></p>
+  <a class="cta" href="#form"><span class="el">Αίτηση συνεργασίας</span><span class="en">Apply to partner</span></a>
 </div></div>
 <main>
-<h2>Τι κερδίζετε</h2>
+<h2><span class="el">Τι κερδίζετε</span><span class="en">What you get</span></h2>
 <ul class="ben">
-  <li><b>Χωρίς το όνομά μας</b><span>Στις δημοσιεύσεις, στα προγράμματα και στις αναφορές δεν γράφει πουθενά «okpublisher». Τα προωθείτε στους πελάτες σας όπως είναι.</span></li>
-  <li><b>Εσείς εγκρίνετε</b><span>Το πρόγραμμα κάθε πελάτη έρχεται σε εσάς για ένα ΟΚ τον μήνα. Με τους πελάτες σας δεν επικοινωνούμε ποτέ.</span></li>
-  <li><b>Μία χρέωση για όλους</b><span>Μία πληρωμή τον μήνα για όλους τους πελάτες σας, με έκπτωση συνεργάτη στα πακέτα μας. Νέος πελάτης ξεκινά αμέσως.</span></li>
-  <li><b>Από το δικό τους υλικό</b><span>Posts, carousels, reels και stories από τις φωτογραφίες και τα βίντεο του πελάτη, με τα χρώματα και το ύφος του, την ώρα που είναι online το κοινό του.</span></li>
-  <li><b>Δικό σας διαχειριστικό</b><span>Βλέπετε τους πελάτες σας, τι δημοσιεύεται και τι πληρώνετε. Από το κινητό.</span></li>
-  <li><b>Χωρίς δέσμευση</b><span>Χωρίς ελάχιστη διάρκεια και χωρίς κόστος σεταρίσματος. Σταματάτε όποτε θέλετε.</span></li>
+  <li class="el"><b>Χωρίς το όνομά μας</b><span>Στις δημοσιεύσεις, στα προγράμματα και στις αναφορές δεν γράφει πουθενά «okpublisher». Τα προωθείτε στους πελάτες σας όπως είναι.</span></li><li class="en"><b>Without our name</b><span>The posts, programmes and reports never say “okpublisher”. You forward them to your clients as they are.</span></li>
+  <li class="el"><b>Εσείς εγκρίνετε</b><span>Το πρόγραμμα κάθε πελάτη έρχεται σε εσάς για ένα ΟΚ τον μήνα. Με τους πελάτες σας δεν επικοινωνούμε ποτέ.</span></li><li class="en"><b>You approve</b><span>Each client’s programme comes to you for one OK a month. We never contact your clients.</span></li>
+  <li class="el"><b>Μία χρέωση για όλους</b><span>Μία πληρωμή τον μήνα για όλους τους πελάτες σας, με έκπτωση συνεργάτη στα πακέτα μας. Νέος πελάτης ξεκινά αμέσως.</span></li><li class="en"><b>One charge for all</b><span>One payment a month for all your clients, with a partner discount on our plans. A new client starts right away.</span></li>
+  <li class="el"><b>Από το δικό τους υλικό</b><span>Posts, carousels, reels και stories από τις φωτογραφίες και τα βίντεο του πελάτη, με τα χρώματα και το ύφος του, την ώρα που είναι online το κοινό του.</span></li><li class="en"><b>From their own material</b><span>Posts, carousels, reels and stories from the client’s photos and videos, in their colours and style, at the time their audience is online.</span></li>
+  <li class="el"><b>Δικό σας διαχειριστικό</b><span>Βλέπετε τους πελάτες σας, τι δημοσιεύεται και τι πληρώνετε. Από το κινητό.</span></li><li class="en"><b>Your own dashboard</b><span>See your clients, what is being published and what you pay. From your phone.</span></li>
+  <li class="el"><b>Χωρίς δέσμευση</b><span>Χωρίς ελάχιστη διάρκεια και χωρίς κόστος σεταρίσματος. Σταματάτε όποτε θέλετε.</span></li><li class="en"><b>No commitment</b><span>No minimum term and no setup fee. Stop whenever you like.</span></li>
 </ul>
 
-<h2>Πώς δουλεύει</h2>
+<h2><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></h2>
 <ol class="steps">
-  <li><b class="n">1</b><div><h3>Αίτηση</h3><p>Συμπληρώνετε τη φόρμα παρακάτω. Σας απαντάμε μέσα σε 1–2 εργάσιμες.</p></div></li>
-  <li><b class="n">2</b><div><h3>Πρόσβαση</h3><p>Παίρνετε το δικό σας διαχειριστικό και δικό σας σύνδεσμο για νέους πελάτες.</p></div></li>
-  <li><b class="n">3</b><div><h3>Πελάτες</h3><p>Για κάθε πελάτη συμπληρώνετε τη φόρμα σεταρίσματος από τον σύνδεσμό σας και μας δίνετε πρόσβαση στη σελίδα του.</p></div></li>
-  <li><b class="n">4</b><div><h3>Ένα ΟΚ τον μήνα</h3><p>Σας στέλνουμε το πρόγραμμα κάθε πελάτη. Με το ΟΚ σας δημοσιεύεται μόνο του, και κάθε μήνα παίρνετε την αναφορά του.</p></div></li>
+  <li><b class="n">1</b><div class="el"><h3>Αίτηση</h3><p>Συμπληρώνετε τη φόρμα παρακάτω. Σας απαντάμε μέσα σε 1–2 εργάσιμες.</p></div><div class="en"><h3>Apply</h3><p>Fill in the form below. We reply within 1–2 working days.</p></div></li>
+  <li><b class="n">2</b><div class="el"><h3>Πρόσβαση</h3><p>Παίρνετε το δικό σας διαχειριστικό και δικό σας σύνδεσμο για νέους πελάτες.</p></div><div class="en"><h3>Access</h3><p>You get your own dashboard and your own link for new clients.</p></div></li>
+  <li><b class="n">3</b><div class="el"><h3>Πελάτες</h3><p>Για κάθε πελάτη συμπληρώνετε τη φόρμα σεταρίσματος από τον σύνδεσμό σας και μας δίνετε πρόσβαση στη σελίδα του.</p></div><div class="en"><h3>Clients</h3><p>For each client you fill in the setup form from your link and give us access to their page.</p></div></li>
+  <li><b class="n">4</b><div class="el"><h3>Ένα ΟΚ τον μήνα</h3><p>Σας στέλνουμε το πρόγραμμα κάθε πελάτη. Με το ΟΚ σας δημοσιεύεται μόνο του, και κάθε μήνα παίρνετε την αναφορά του.</p></div><div class="en"><h3>One OK a month</h3><p>We send you each client’s programme. With your OK it is published automatically, and every month you get its report.</p></div></li>
 </ol>
-<p class="fine">Δεν περιλαμβάνονται διαφημίσεις, απαντήσεις σε μηνύματα και σχόλια, ή φωτογράφιση. <a href="agency-terms.html">Όροι συνεργασίας</a></p>
+<p class="fine"><span class="el">Δεν περιλαμβάνονται διαφημίσεις, απαντήσεις σε μηνύματα και σχόλια, ή φωτογράφιση. <a href="agency-terms.html">Όροι συνεργασίας</a></span><span class="en">Not included: ads, replies to messages and comments, or photo shoots. <a href="agency-terms.html#en">Partner terms</a> (English translation)</span></p>
 
-<h2 id="form">Αίτηση συνεργασίας</h2>
+<h2 id="form"><span class="el">Αίτηση συνεργασίας</span><span class="en">Partner application</span></h2>
 <form id="f" novalidate>
-  <div><label for="f-name">Όνομα</label><input id="f-name" name="name" required autocomplete="name"></div>
-  <div><label for="f-biz">Agency / επωνυμία</label><input id="f-biz" name="business" required autocomplete="organization"></div>
+  <div><label for="f-name"><span class="el">Όνομα</span><span class="en">Name</span></label><input id="f-name" name="name" required autocomplete="name"></div>
+  <div><label for="f-biz"><span class="el">Agency / επωνυμία</span><span class="en">Agency / company name</span></label><input id="f-biz" name="business" required autocomplete="organization"></div>
   <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-  <div><label for="f-phone">Τηλέφωνο <small>(προαιρετικό)</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-  <div><label for="f-site">Ιστοσελίδα ή portfolio <small>(προαιρετικό)</small></label><input id="f-site" name="site_url" inputmode="url" placeholder="www.…"></div>
-  <div><label for="f-kind">Είστε</label><select id="f-kind" name="kind"><option value="agency">Agency</option><option value="freelancer">Freelancer</option></select></div>
-  <div class="w"><label for="f-n">Πόσους πελάτες έχετε στα social; <small>(περίπου, προαιρετικό)</small></label><input id="f-n" name="clients" inputmode="numeric" style="max-width:160px"></div>
-  <div class="w"><label for="f-msg">Πείτε μας λίγα λόγια <small>(τι πελάτες έχετε, τι θα θέλατε να αναλάβουμε)</small></label><textarea id="f-msg" name="message"></textarea></div>
-  <p class="w fine" style="margin:0">Τα στοιχεία σας τα χρησιμοποιούμε μόνο για να σας απαντήσουμε. <a href="privacy.html">Πολιτική απορρήτου</a></p>
+  <div><label for="f-phone"><span class="el">Τηλέφωνο <small>(προαιρετικό)</small></span><span class="en">Phone <small>(optional)</small></span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+  <div><label for="f-site"><span class="el">Ιστοσελίδα ή portfolio <small>(προαιρετικό)</small></span><span class="en">Website or portfolio <small>(optional)</small></span></label><input id="f-site" name="site_url" inputmode="url" placeholder="www.…"></div>
+  <div><label for="f-kind"><span class="el">Είστε</span><span class="en">You are</span></label><select id="f-kind" name="kind"><option value="agency">Agency</option><option value="freelancer">Freelancer</option></select></div>
+  <div class="w"><label for="f-n"><span class="el">Πόσους πελάτες έχετε στα social; <small>(περίπου, προαιρετικό)</small></span><span class="en">How many social media clients do you have? <small>(roughly, optional)</small></span></label><input id="f-n" name="clients" inputmode="numeric" style="max-width:160px"></div>
+  <div class="w"><label for="f-msg"><span class="el">Πείτε μας λίγα λόγια <small>(τι πελάτες έχετε, τι θα θέλατε να αναλάβουμε)</small></span><span class="en">Tell us a little <small>(what clients you have, what you would like us to take on)</small></span></label><textarea id="f-msg" name="message"></textarea></div>
+  <p class="w fine" style="margin:0"><span class="el">Τα στοιχεία σας τα χρησιμοποιούμε μόνο για να σας απαντήσουμε. <a href="privacy.html">Πολιτική απορρήτου</a></span><span class="en">We use your details only to reply to you. <a href="privacy.html#en">Privacy policy</a></span></p>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div class="w"><button type="submit">Αποστολή</button><span id="msg" role="status"></span></div>
+  <div class="w"><button type="submit"><span class="el">Αποστολή</span><span class="en">Send</span></button><span id="msg" role="status"></span></div>
 </form>
-<p class="fine" lang="en" style="margin-top:28px"><strong>English:</strong> agencies and freelancers from abroad are welcome: write in English in the form above, or email <a href="mailto:okpublisher.gr@gmail.com">okpublisher.gr@gmail.com</a>.</p>
+<p class="fine el" style="margin-top:28px">Στα αγγλικά; Πατήστε «English» πάνω δεξιά.</p><p class="fine en" style="margin-top:28px">Agencies and freelancers from abroad are welcome. Questions? Email <a href="mailto:okpublisher.gr@gmail.com">okpublisher.gr@gmail.com</a>.</p>
 </main>
 <script>
 {
 const FORM_URL = 'https://script.google.com/macros/s/AKfycbzgDYs8OVVCYGqSMgI4MCoZuALfNdv_PgxSuFqnwWF9dD0SBWP2LhTLQF3a0EeIW4BuMg/exec';
 const f = document.getElementById('f'), msg = document.getElementById('msg'), btn = f.querySelector('button[type="submit"]');
 const q = new URLSearchParams(location.search);
+// Γλώσσα (από 29/11/2026): ?lang=en ή #en, αλλιώς ό,τι διάλεξε στο site, αλλιώς ελληνικά. Στέλνεται ως lang → η απάντηση και τα email της agency.
+let L = q.get('lang') === 'en' || location.hash === '#en' ? 'en' : q.get('lang') === 'el' ? 'el' : '';
+if (!L) { try { L = localStorage.getItem('okp-lang') === 'en' ? 'en' : 'el'; } catch (e) { L = 'el'; } }
+const tr = (el, en) => L === 'en' ? en : el;
+const setLang = (l, save) => {
+  L = l; document.documentElement.dataset.l = l; document.documentElement.lang = l;
+  document.title = tr('Για agencies και freelancers · okpublisher', 'For agencies and freelancers · okpublisher');
+  document.getElementById('home').href = l === 'en' ? './#en' : './';
+  if (save) { try { localStorage.setItem('okp-lang', l); } catch (e) { /* χωρίς αποθήκευση */ } }
+};
+setLang(L);
+document.getElementById('lang').addEventListener('click', () => setLang(L === 'en' ? 'el' : 'en', true));
 // Κωδικός πωλητή (?p=…) και πηγή (utm_…): κρυφά, χωρίς αποθήκευση στον browser.
 const ref = (v => /^[a-z0-9]{4,10}$/.test(v) ? v : '')((q.get('p') || '').trim().toLowerCase());
 const src = ['utm_source', 'utm_medium', 'utm_campaign'].map(k => q.get(k)).filter(Boolean).join(' / ') ||
@@ -115,17 +130,17 @@ f.addEventListener('submit', async ev => {
   if (btn.disabled) return;
   const d = Object.fromEntries(new FormData(f).entries());
   if (d.website) return;
-  if (!d.name || !d.business || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { msg.textContent = 'Συμπληρώστε όνομα, agency και σωστό email.'; return; }
-  d.type = 'agency'; d.lang = /[α-ωά-ώ]/i.test(d.message + d.business + d.name) || !d.message ? 'el' : 'en';
+  if (!d.name || !d.business || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { msg.textContent = tr('Συμπληρώστε όνομα, agency και σωστό email.', 'Please fill in name, agency and a valid email.'); return; }
+  d.type = 'agency'; d.lang = L === 'en' ? 'en' : 'el';
   d.source = 'agencies' + (src ? ' · ' + src : '');
   if (ref) d.ref = ref;
-  msg.textContent = 'Αποστολή…';
+  msg.textContent = tr('Αποστολή…', 'Sending…');
   btn.disabled = true;
   try {
     await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
     f.reset();
-    msg.textContent = 'Ευχαριστούμε! Σας στείλαμε email και θα σας απαντήσουμε μέσα σε 1–2 εργάσιμες.';
-  } catch (e) { msg.textContent = 'Δεν στάλθηκε: γράψτε μας στο okpublisher.gr@gmail.com.'; }
+    msg.textContent = tr('Ευχαριστούμε! Σας στείλαμε email και θα σας απαντήσουμε μέσα σε 1–2 εργάσιμες.', 'Thank you! We have sent you an email and will reply within 1–2 working days.');
+  } catch (e) { msg.textContent = tr('Δεν στάλθηκε: γράψτε μας στο okpublisher.gr@gmail.com.', 'Not sent: please write to us at okpublisher.gr@gmail.com.'); }
   finally { btn.disabled = false; }
 });
 }

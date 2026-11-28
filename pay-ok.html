@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" data-l="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,15 +17,26 @@ h1{font:800 26px/1.15 "M PLUS Rounded 1c",Manrope,sans-serif;margin:0 0 10px}
 p{color:var(--mut);margin:8px 0}
 .en{font-size:15px;margin-top:18px;padding-top:14px;border-top:1px solid #E4DDF5}
 a{color:var(--v);font-weight:700}
+[data-l=el] .en,[data-l=en] .el{display:none}
+[data-l=en] .en{border-top:0;margin-top:8px;padding-top:0;font-size:inherit}
 </style>
 </head>
 <body>
 <main class="c">
 <div class="m" aria-hidden="true">OK</div>
-<h1>Η πληρωμή έγινε. Ευχαριστούμε!</h1>
-<p>Θα λάβετε επιβεβαίωση με email. Από τον επόμενο μήνα η χρέωση γίνεται αυτόματα την 1η κάθε μήνα· σταματά όποτε θέλετε, με ένα email έως τις 15.</p>
-<p class="en" lang="en"><strong>Payment received. Thank you!</strong> You will get an email confirmation. From next month the charge is automatic on the 1st; stop anytime with one email by the 15th.</p>
-<p><a href="./">okpublisher.gr</a></p>
+<div class="el"><h1>Η πληρωμή έγινε. Ευχαριστούμε!</h1>
+<p>Θα λάβετε επιβεβαίωση με email. Μετά η χρέωση γίνεται αυτόματα κάθε μήνα, την ίδια μέρα με την πρώτη πληρωμή· η συνδρομή σταματά όποτε θέλετε, με ένα κουμπί σε κάθε email πληρωμής.</p></div>
+<p class="en" lang="en"><strong>Payment received. Thank you!</strong> You will get an email confirmation. After that the charge is automatic each month, on the same day as your first payment; stop whenever you like, with one button in every payment email.</p>
+<p><a href="./" id="home">okpublisher.gr</a></p>
 </main>
+<script>
+// Η Viva προσθέτει lang (π.χ. el-GR, en-GB) στη διεύθυνση επιστροφής: τότε μόνο αυτή η γλώσσα. Χωρίς lang: και οι δύο.
+(function () {
+  var l = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2).toLowerCase();
+  if (l !== 'el' && l !== 'en') return;
+  document.documentElement.dataset.l = l; document.documentElement.lang = l;
+  if (l === 'en') { document.title = "Payment received · okpublisher"; document.getElementById('home').href = './#en'; }
+})();
+</script>
 </body>
 </html>
