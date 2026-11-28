@@ -72,51 +72,72 @@ details summary{cursor:pointer;color:var(--v);font-weight:700;font-size:14px;mar
 <body>
 <header><div class="brand">ok<b>publisher</b></div><div id="who"></div></header>
 <nav id="tabs"></nav>
-<main id="main"><p class="muted">Μια στιγμή…</p></main>
+<main id="main"><p class="muted">Μια στιγμή… / One moment…</p></main>
 <script src="../admin/qrcode.min.js"></script>
 <script>
 // Η διεύθυνση του Apps Script (web app). Τα δεδομένα δίνονται μόνο μετά από σύνδεση.
 var API = 'https://script.google.com/macros/s/AKfycby0Y9ODJM97SqPltW2Ig07dYkwZihrwON18KhSL_EgL2lRsiE4PPfMXweZXMWMEFoyN/exec';
 (function () {
   var S = null, D = null, K = '', TAB = 'home', LINK = '', NOTE = '';
+  // Γλώσσα (από 29/11/2026): μετά τη σύνδεση η γλώσσα του πελάτη (D.lang, από το config.json)· πριν, ?lang=en / #en του συνδέσμου
+  // ή η τελευταία γνωστή στη συσκευή. Οι τιμές (πακέτο, μουσική, Ναι/Όχι) μένουν ελληνικές· αλλάζει μόνο ό,τι φαίνεται.
+  var LANG = (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'el') return q;
+    if (/(^#|&)en(&|$)/.test(location.hash)) return 'en';
+    try { return localStorage.getItem('okp_client_lang') || localStorage.getItem('okp-lang') || 'el'; } catch (e) { return 'el'; }
+  })();
+  if (LANG !== 'en') LANG = 'el';
+  function T(el, en) { return LANG === 'en' ? en : el; }
+  function setLang(l) {
+    LANG = l === 'en' ? 'en' : 'el';
+    document.documentElement.lang = LANG; document.title = T('Ο λογαριασμός μου · okpublisher', 'My account · okpublisher');
+    try { localStorage.setItem('okp_client_lang', LANG); } catch (e) { /* χωρίς αποθήκευση */ }
+  }
+  setLang(LANG);
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* χωρίς αποθήκευση */ } }
   function $(id) { return document.getElementById(id); }
   function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function call(act, o, ok, fail) {
-    o = o || {}; o.a = 'client'; o.act = act; if (S) o.token = S; if (K && !o.client) o.client = K;
+    o = o || {}; o.a = 'client'; o.act = act; o.lang = LANG; if (S) o.token = S; if (K && !o.client) o.client = K;
     fetch(API, { method: 'POST', body: JSON.stringify(o), redirect: 'follow' }).then(function (r) { return r.json(); }).then(function (r) {
       if (r.ok) return ok(r);
       if (r.login) { S = null; D = null; store('okp_client', null); if (LINK) { var c = LINK; LINK = ''; showLink(c); } else showLogin(r.error); return; }
-      (fail || flash)(r.error || 'Κάτι πήγε στραβά.');
-    }).catch(function () { (fail || flash)('Δεν υπάρχει σύνδεση με τον server. Δοκιμάστε ξανά.'); });
+      (fail || flash)(r.error || T('Κάτι πήγε στραβά.', 'Something went wrong.'));
+    }).catch(function () { (fail || flash)(T('Δεν υπάρχει σύνδεση με τον server. Δοκιμάστε ξανά.', 'No connection to the server. Please try again.')); });
   }
   function flash(m, ok) { var f = $('flash'); if (f) f.parentNode.removeChild(f); f = document.createElement('div'); f.id = 'flash'; f.className = ok ? 'ok-msg' : 'err'; f.textContent = m; $('main').insertBefore(f, $('main').firstChild); window.scrollTo(0, 0); }
   function athens(iso, withTime) {
     if (!iso || !/^\d{4}-/.test(iso)) return esc(iso || '');
     var o = { timeZone: 'Europe/Athens', weekday: 'short', day: 'numeric', month: 'numeric' };
     if (withTime !== false) { o.hour = '2-digit'; o.minute = '2-digit'; }
-    return esc(new Date(iso).toLocaleString('el-GR', o));
+    return esc(new Date(iso).toLocaleString(LANG === 'en' ? 'en-GB' : 'el-GR', o));
   }
   function dmy(s) { var p = String(s || '').split('-'); return p.length === 3 ? (+p[2]) + '/' + (+p[1]) + '/' + p[0] : ''; }
-  function eur(n) { return '€' + Number(n || 0).toFixed(2).replace('.', ','); }
+  function eur(n) { var t = Number(n || 0).toFixed(2); return '€' + (LANG === 'en' ? t : t.replace('.', ',')); }
   function tag(t, c) { return t ? '<span class="tag ' + (c || '') + '">' + esc(t) + '</span>' : ''; }
   function facts(pairs) { pairs = pairs.filter(function (p) { return p[1]; }); return pairs.length ? '<div class="facts">' + pairs.map(function (p) { return '<div><b>' + esc(p[0]) + '</b><span>' + p[1] + '</span></div>'; }).join('') + '</div>' : ''; }
   function ext(u, t) { return u && /^https:\/\//.test(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>' : ''; }
   var TYPES = { IMAGE: 'Post', CAROUSEL: 'Post (πολλές εικόνες)', REEL: 'Reel', VIDEO: 'Reel', STORY: 'Story' };
-  function typ(t) { return TYPES[String(t || '').toUpperCase()] || esc(t || ''); }
+  function typ(t) { var u = String(t || '').toUpperCase(); return u === 'CAROUSEL' ? T(TYPES.CAROUSEL, 'Post (several images)') : TYPES[u] || esc(t || ''); }
+  // Ονόματα πακέτων / μουσικής / Ναι-Όχι στη γλώσσα της σελίδας (οι τιμές μένουν ελληνικές)
+  var PLAN_EN = { 'Βασικό': 'Basic', 'Μεσαίο': 'Standard', 'Καθημερινό': 'Daily' };
+  function pn(x) { x = String(x || ''); if (LANG !== 'en') return x; var a = /^Agency · (\d+) (πελάτης|πελάτες)$/.exec(x); return a ? 'Agency · ' + a[1] + (a[1] === '1' ? ' client' : ' clients') : (PLAN_EN[x] || x); }
   function C() { return D.client; }
 
   // ------------------------------------------------------------------ σύνδεση
   function showLogin(msg) {
     $('tabs').innerHTML = ''; $('who').innerHTML = '';
     var em = load('okp_client_email') || '';
-    $('main').innerHTML = '<div class="card login"><h1>Ο λογαριασμός μου</h1><p class="muted">Γράψτε το email στο οποίο σας έρχονται τα προγράμματα για έγκριση. Θα σας στείλουμε κωδικό.</p>' +
+    $('main').innerHTML = '<div class="card login"><h1>' + T('Ο λογαριασμός μου', 'My account') + '</h1><p class="muted">' + T('Γράψτε το email στο οποίο σας έρχονται τα προγράμματα για έγκριση. Θα σας στείλουμε κωδικό.', 'Enter the email where you receive the programmes for approval. We will send you a code.') + '</p>' +
       '<div class="grid2"><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="email" value="' + esc(em) + '">' +
-      '<button class="btn" id="go" style="margin-top:0">Στείλτε μου κωδικό</button></div>' +
-      (em ? '<p style="margin:14px 0 0"><button class="link" id="have">Έχω ήδη κωδικό</button></p>' : '') +
+      '<button class="btn" id="go" style="margin-top:0">' + T('Στείλτε μου κωδικό', 'Send me a code') + '</button></div>' +
+      (em ? '<p style="margin:14px 0 0"><button class="link" id="have">' + T('Έχω ήδη κωδικό', 'I already have a code') + '</button></p>' : '') +
       '<p id="lm" class="muted" style="margin-top:12px">' + esc(msg || '') + '</p></div>' +
-      '<p class="muted" style="text-align:center">Δεν είστε ακόμα πελάτης; <a href="../">okpublisher.gr</a></p>';
+      '<p class="muted" style="text-align:center">' + T('Δεν είστε ακόμα πελάτης; <a href="../">okpublisher.gr</a>', 'Not a client yet? <a href="../#en">okpublisher.gr</a>') + '</p>' +
+      '<p class="muted" style="text-align:center"><button class="link" id="lg">' + T('English', 'Ελληνικά') + '</button></p>';
+    $('lg').onclick = function () { setLang(LANG === 'en' ? 'el' : 'en'); showLogin(); };
     $('go').onclick = function () {
       var b = this, e = $('em').value.trim();
       if (!e) return;
@@ -128,11 +149,11 @@ var API = 'https://script.google.com/macros/s/AKfycby0Y9ODJM97SqPltW2Ig07dYkwZih
   }
   function showPin(msg) {
     var em = load('okp_client_email') || '';
-    $('main').innerHTML = '<div class="card login"><h3>Κωδικός</h3><p class="muted">Γράψτε τον 6ψήφιο κωδικό που στάλθηκε στο <b>' + esc(em) + '</b>. ' +
-      'Ισχύει 15 λεπτά. (Ή πατήστε τον σύνδεσμο του email.) Αν δεν ήρθε σε λίγα λεπτά, κοιτάξτε και στα ανεπιθύμητα.</p>' +
+    $('main').innerHTML = '<div class="card login"><h3>' + T('Κωδικός', 'Code') + '</h3><p class="muted">' + T('Γράψτε τον 6ψήφιο κωδικό που στάλθηκε στο <b>', 'Enter the 6-digit code sent to <b>') + esc(em) + '</b>. ' +
+      T('Ισχύει 15 λεπτά. (Ή πατήστε τον σύνδεσμο του email.) Αν δεν ήρθε σε λίγα λεπτά, κοιτάξτε και στα ανεπιθύμητα.', 'It is valid for 15 minutes. (Or tap the link in the email.) If it has not arrived in a few minutes, check your spam folder too.') + '</p>' +
       '<div class="grid2"><input id="pin" class="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="••••••">' +
-      '<button class="btn" id="go" style="margin-top:0">Σύνδεση</button></div>' +
-      '<p style="margin:14px 0 0"><button class="link" id="back">Άλλο email ή νέος κωδικός</button></p>' +
+      '<button class="btn" id="go" style="margin-top:0">' + T('Σύνδεση', 'Sign in') + '</button></div>' +
+      '<p style="margin:14px 0 0"><button class="link" id="back">' + T('Άλλο email ή νέος κωδικός', 'Another email or a new code') + '</button></p>' +
       '<p id="lm" class="muted" style="margin-top:12px">' + esc(msg || '') + '</p></div>';
     $('pin').focus();
     $('go').onclick = function () {
@@ -143,14 +164,14 @@ var API = 'https://script.google.com/macros/s/AKfycby0Y9ODJM97SqPltW2Ig07dYkwZih
     $('back').onclick = function () { showLogin(); };
   }
   function showLink(code) {
-    $('main').innerHTML = '<div class="card login"><h3>Σύνδεση</h3><p class="muted">Πατήστε για να συνδεθείτε σε αυτή τη συσκευή (30 ημέρες).</p>' +
-      '<button class="btn" id="go">Σύνδεση</button><p id="lm" class="muted" style="margin-top:12px"></p></div>';
+    $('main').innerHTML = '<div class="card login"><h3>' + T('Σύνδεση', 'Sign in') + '</h3><p class="muted">' + T('Πατήστε για να συνδεθείτε σε αυτή τη συσκευή (30 ημέρες).', 'Tap to sign in on this device (30 days).') + '</p>' +
+      '<button class="btn" id="go">' + T('Σύνδεση', 'Sign in') + '</button><p id="lm" class="muted" style="margin-top:12px"></p></div>';
     $('go').onclick = function () { this.disabled = true; call('link', { code: code }, loggedIn, function (m) { showLogin(m); }); };
   }
   function loggedIn(r) { S = r.token; store('okp_client', S); refresh(); }
   function refresh() {
-    if (!D) $('main').innerHTML = '<p class="muted">Φόρτωση…</p>';
-    call('data', { client: K }, function (r) { D = r.data; K = D.client.key; store('okp_client_k', K); render(); if (NOTE) { flash(NOTE, true); NOTE = ''; } },
+    if (!D) $('main').innerHTML = '<p class="muted">' + T('Φόρτωση…', 'Loading…') + '</p>';
+    call('data', { client: K }, function (r) { D = r.data; K = D.client.key; store('okp_client_k', K); setLang(D.lang); render(); if (NOTE) { flash(NOTE, true); NOTE = ''; } },
       function (m) { $('main').innerHTML = '<div class="err">' + esc(m) + '</div>'; });
   }
   function logout() { call('logout', {}, function () {}, function () {}); S = null; D = null; K = ''; store('okp_client', null); store('okp_client_k', null); showLogin(); }
@@ -158,12 +179,12 @@ var API = 'https://script.google.com/macros/s/AKfycby0Y9ODJM97SqPltW2Ig07dYkwZih
   // ------------------------------------------------------------------ σελίδα
   function render() {
     var who = (D.clients.length > 1 ? '<select id="sw">' + D.clients.map(function (x) { return '<option value="' + esc(x.key) + '"' + (x.key === K ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select><br>' : '') +
-      esc(D.email) + ' · <a href="#" id="out">έξοδος</a>';
+      esc(D.email) + ' · <a href="#" id="out">' + T('έξοδος', 'sign out') + '</a>';
     $('who').innerHTML = who;
     $('out').onclick = function (e) { e.preventDefault(); logout(); };
     if ($('sw')) $('sw').onchange = function () { K = this.value; D = null; refresh(); };
-    var T = [['home', 'Αρχική'], ['posts', 'Δημοσιεύσεις'], ['info', 'Στοιχεία'], ['plan', 'Πακέτο'], ['pay', 'Πληρωμές'], ['ref', 'Σύσταση']];
-    $('tabs').innerHTML = T.map(function (t) { return '<button data-t="' + t[0] + '"' + (t[0] === TAB ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('');
+    var TB = [['home', T('Αρχική', 'Home')], ['posts', T('Δημοσιεύσεις', 'Posts')], ['info', T('Στοιχεία', 'Details')], ['plan', T('Πακέτο', 'Plan')], ['pay', T('Πληρωμές', 'Payments')], ['ref', T('Σύσταση', 'Referral')]];
+    $('tabs').innerHTML = TB.map(function (t) { return '<button data-t="' + t[0] + '"' + (t[0] === TAB ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.onclick = function () { TAB = b.getAttribute('data-t'); render(); window.scrollTo(0, 0); }; });
     var V = { home: vHome, posts: vPosts, info: vInfo, plan: vPlan, pay: vPay, ref: vRef }[TAB] || vHome;
     $('main').innerHTML = (D.errors.length ? '<div class="err">' + D.errors.map(esc).join('<br>') + '</div>' : '') + V();
@@ -173,29 +194,35 @@ var API = 'https://script.google.com/macros/s/AKfycby0Y9ODJM97SqPltW2Ig07dYkwZih
   // Κατάσταση συνδρομής σε μία γραμμή.
   function subLine() {
     var c = C(), b = c.billing;
-    if (c.free) return ['Δωρεάν' + (c.free.until ? ' έως ' + months(c.free.until) : ''), 'ok'];
-    if (!b) return ['Σε σετάρισμα', 'y'];
-    if (b.offer && !b.offer.closed) return [b.offer.kind === 'trial' ? 'Δωρεάν εβδομάδα · μετά σας στέλνουμε σύνδεσμο για να συνεχίσουμε' : 'Σύνδεσμος πληρωμής σε αναμονή (στο email σας)', 'y'];
-    if (b.offer && b.offer.closed) return ['Χωρίς ενεργή συνδρομή', 'y'];
-    if (b.unpaid && b.unpaid.length && b.card) return ['Πληρωμή σε εκκρεμότητα: ' + (b.unpaid_labels || []).join(', '), 'r'];
-    if (b.stop_after) return ['Η συνδρομή σταματά · τελευταία περίοδος: ' + (b.stop_label || b.stop_after), 'y'];
-    if (b.card) return ['Ενεργή · αυτόματη χρέωση ' + (b.day > 1 ? 'στις ' + b.day + ' κάθε μήνα' : 'την 1η κάθε μήνα'), 'ok'];
-    return ['Περιμένουμε την πληρωμή', 'y'];
+    if (c.free) return [T('Δωρεάν', 'Free') + (c.free.until ? T(' έως ', ' until ') + months(c.free.until) : ''), 'ok'];
+    if (!b) return [T('Σε σετάρισμα', 'Being set up'), 'y'];
+    if (b.offer && !b.offer.closed) return [b.offer.kind === 'trial' ? T('Δωρεάν εβδομάδα · μετά σας στέλνουμε σύνδεσμο για να συνεχίσουμε', 'Free week · afterwards we send you a link to continue') : T('Σύνδεσμος πληρωμής σε αναμονή (στο email σας)', 'Payment link pending (in your email)'), 'y'];
+    if (b.offer && b.offer.closed) return [T('Χωρίς ενεργή συνδρομή', 'No active subscription'), 'y'];
+    if (b.unpaid && b.unpaid.length && b.card) return [T('Πληρωμή σε εκκρεμότητα: ', 'Payment pending: ') + (b.unpaid_labels || []).join(', '), 'r'];
+    if (b.stop_after) return [T('Η συνδρομή σταματά · τελευταία περίοδος: ', 'The subscription is ending · last period: ') + (b.stop_label || b.stop_after), 'y'];
+    if (b.card) return [LANG === 'en' ? 'Active · automatic charge on the ' + ord(b.day > 1 ? b.day : 1) + ' of each month' :
+      'Ενεργή · αυτόματη χρέωση ' + (b.day > 1 ? 'στις ' + b.day + ' κάθε μήνα' : 'την 1η κάθε μήνα'), 'ok'];
+    return [T('Περιμένουμε την πληρωμή', 'Waiting for payment'), 'y'];
   }
-  function months(ym) { if (!ym) return ''; var p = ym.split('-'); return ['Ιανουάριο', 'Φεβρουάριο', 'Μάρτιο', 'Απρίλιο', 'Μάιο', 'Ιούνιο', 'Ιούλιο', 'Αύγουστο', 'Σεπτέμβριο', 'Οκτώβριο', 'Νοέμβριο', 'Δεκέμβριο'][+p[1] - 1] + ' ' + p[0]; }
+  function ord(n) { var t = n % 100; return n + ((t > 10 && t < 14) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')); }
+  function months(ym) {
+    if (!ym) return ''; var p = ym.split('-');
+    return (LANG === 'en' ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] :
+      ['Ιανουάριο', 'Φεβρουάριο', 'Μάρτιο', 'Απρίλιο', 'Μάιο', 'Ιούνιο', 'Ιούλιο', 'Αύγουστο', 'Σεπτέμβριο', 'Οκτώβριο', 'Νοέμβριο', 'Δεκέμβριο'])[+p[1] - 1] + ' ' + p[0];
+  }
   function planName() { var c = C(), b = c.billing; return (b && b.plan) || c.package || ''; }
 
   function vHome() {
     var c = C(), b = c.billing, st = subLine(), up = c.upcoming || [];
-    var h = '<div class="card"><h1>' + esc(c.profile.name) + '</h1><div class="muted">' + (c.code ? 'Κωδικός πελάτη ' + esc(c.code) : '') + '</div>' +
-      '<p>' + tag(planName() || 'Πακέτο', '') + tag(st[0], st[1]) + (c.paused ? tag('Οι δημοσιεύσεις είναι σε παύση', 'r') : '') + '</p>' +
-      facts([['Επόμενη χρέωση', b && b.card && b.next_date && !b.offer ? dmy(b.next_date) + ' · ' + eur(b.amount_eur) : ''],
-        ['Αλλαγή πακέτου', b && b.change ? esc(b.change.plan) + ' (ισχύει: ' + esc(b.change.from_label) + ')' : '']]) +
-      '<div class="stat"><div><b>' + up.length + '</b>στην ουρά</div><div><b>' + (c.published || []).length + '</b>δημοσιεύτηκαν σε 30 μέρες</div></div>' +
-      (c.folder ? '<a class="btn" href="' + esc(c.folder) + '" target="_blank" rel="noopener">Ανεβάστε φωτογραφίες και βίντεο</a>' : '') + '</div>';
-    h += '<h2>Επόμενες δημοσιεύσεις</h2>' + (up.length ? '<div class="card">' + up.slice(0, 4).map(postItem).join('') + '</div>' : '<div class="card muted">Δεν υπάρχει κάτι στην ουρά αυτή τη στιγμή. Το επόμενο πρόγραμμα σας έρχεται με email για έγκριση.</div>');
-    h += '<div class="card"><h3>Θέλετε να αλλάξετε κάτι;</h3><p class="muted">Στοιχεία, email εγκρίσεων, ώρες, τηλέφωνα, διεύθυνση ή πακέτο: τα αλλάζετε μόνοι σας από τις καρτέλες «Στοιχεία» και «Πακέτο».</p>' +
-      '<div class="r2"><button class="btn s" data-go="info">Στοιχεία</button><button class="btn s" data-go="plan">Πακέτο</button></div></div>';
+    var h = '<div class="card"><h1>' + esc(c.profile.name) + '</h1><div class="muted">' + (c.code ? T('Κωδικός πελάτη ', 'Client code ') + esc(c.code) : '') + '</div>' +
+      '<p>' + tag(pn(planName()) || T('Πακέτο', 'Plan'), '') + tag(st[0], st[1]) + (c.paused ? tag(T('Οι δημοσιεύσεις είναι σε παύση', 'Posting is paused'), 'r') : '') + '</p>' +
+      facts([[T('Επόμενη χρέωση', 'Next charge'), b && b.card && b.next_date && !b.offer ? dmy(b.next_date) + ' · ' + eur(b.amount_eur) : ''],
+        [T('Αλλαγή πακέτου', 'Plan change'), b && b.change ? esc(pn(b.change.plan)) + T(' (ισχύει: ', ' (applies from: ') + esc(b.change.from_label) + ')' : '']]) +
+      '<div class="stat"><div><b>' + up.length + '</b>' + T('στην ουρά', 'in the queue') + '</div><div><b>' + (c.published || []).length + '</b>' + T('δημοσιεύτηκαν σε 30 μέρες', 'published in 30 days') + '</div></div>' +
+      (c.folder ? '<a class="btn" href="' + esc(c.folder) + '" target="_blank" rel="noopener">' + T('Ανεβάστε φωτογραφίες και βίντεο', 'Upload photos and videos') + '</a>' : '') + '</div>';
+    h += '<h2>' + T('Επόμενες δημοσιεύσεις', 'Upcoming posts') + '</h2>' + (up.length ? '<div class="card">' + up.slice(0, 4).map(postItem).join('') + '</div>' : '<div class="card muted">' + T('Δεν υπάρχει κάτι στην ουρά αυτή τη στιγμή. Το επόμενο πρόγραμμα σας έρχεται με email για έγκριση.', 'There is nothing in the queue right now. Your next programme will come by email for approval.') + '</div>');
+    h += '<div class="card"><h3>' + T('Θέλετε να αλλάξετε κάτι;', 'Want to change something?') + '</h3><p class="muted">' + T('Στοιχεία, email εγκρίσεων, ώρες, τηλέφωνα, διεύθυνση ή πακέτο: τα αλλάζετε μόνοι σας από τις καρτέλες «Στοιχεία» και «Πακέτο».', 'Details, approval email, times, phone numbers, address or plan: you can change them yourself in the “Details” and “Plan” tabs.') + '</p>' +
+      '<div class="r2"><button class="btn s" data-go="info">' + T('Στοιχεία', 'Details') + '</button><button class="btn s" data-go="plan">' + T('Πακέτο', 'Plan') + '</button></div></div>';
     return h;
   }
   function postItem(p) {
@@ -205,8 +232,8 @@ var API = 'https://script.google.com/macros/s/AKfycby0Y9ODJM97SqPltW2Ig07dYkwZih
   }
   function vPosts() {
     var c = C(), up = c.upcoming || [], pub = c.published || [];
-    return '<h2>Στην ουρά</h2>' + (up.length ? '<div class="card">' + up.map(postItem).join('') + '</div>' : '<div class="card muted">Τίποτα στην ουρά αυτή τη στιγμή.</div>') +
-      '<h2>Δημοσιεύτηκαν (30 μέρες)</h2>' + (pub.length ? '<div class="card">' + pub.map(postItem).join('') + '</div>' : '<div class="card muted">Καμία δημοσίευση τις τελευταίες 30 μέρες.</div>');
+    return '<h2>' + T('Στην ουρά', 'In the queue') + '</h2>' + (up.length ? '<div class="card">' + up.map(postItem).join('') + '</div>' : '<div class="card muted">' + T('Τίποτα στην ουρά αυτή τη στιγμή.', 'Nothing in the queue right now.') + '</div>') +
+      '<h2>' + T('Δημοσιεύτηκαν (30 μέρες)', 'Published (30 days)') + '</h2>' + (pub.length ? '<div class="card">' + pub.map(postItem).join('') + '</div>' : '<div class="card muted">' + T('Καμία δημοσίευση τις τελευταίες 30 μέρες.', 'No posts in the last 30 days.') + '</div>');
   }
 
   // ------------------------------------------------------------------ στοιχεία
@@ -216,44 +243,46 @@ var API = 'https://script.google.com/macros/s/AKfycby0Y9ODJM97SqPltW2Ig07dYkwZih
   function area(id, label, val, small) { return '<label for="' + id + '">' + esc(label) + (small ? ' <small>' + esc(small) + '</small>' : '') + '</label><textarea id="' + id + '">' + esc(val) + '</textarea>'; }
   function vInfo() {
     var c = C(), p = c.profile;
-    var h = '<div class="card"><h3>Τα στοιχεία σας</h3><p class="muted">Οι αλλαγές ισχύουν αμέσως. Όσα αφορούν τις δημοσιεύσεις μπαίνουν στο επόμενο πρόγραμμα που θα σας στείλουμε για έγκριση.</p>' +
-      inp('f-name', 'Όνομα επιχείρησης', p.name, '(όπως θέλετε να φαίνεται)') +
-      inp('f-email', 'Email εγκρίσεων και σύνδεσης', p.email, '', 'email') +
-      '<div class="muted" id="f-email-w" hidden>Μετά την αλλαγή, τα προγράμματα έρχονται στο νέο email και μπαίνετε εδώ με αυτό.</div>' +
-      inp('f-appr', 'Άλλα email που μπορούν να εγκρίνουν', p.approvers.join(', '), '(προαιρετικό, με κόμμα)') +
-      inp('f-phones', 'Τηλέφωνα που γράφουμε στα posts', p.phones, '(προαιρετικό)') +
-      inp('f-shop', 'Διεύθυνση καταστήματος', p.shop_address, '(οδός, αριθμός, ΤΚ, πόλη)') +
-      inp('f-area', 'Περιοχή', p.area, '(για τα hashtags περιοχής)') +
-      inp('f-web', 'Ιστοσελίδα', p.website, '(προαιρετικό)') +
-      inp('f-rev', 'Σύνδεσμος για τις κριτικές σας στο Google', p.reviews, '(προαιρετικό)') + HOWTO_REV +
-      area('f-about', 'Τι κάνει η επιχείρηση', p.about, '(βασικές υπηρεσίες ή προϊόντα)') +
-      area('f-avoid', 'Τι ΔΕΝ θέλετε να γράφουμε', p.avoid, '(κανόνες του κλάδου, λέξεις, θέματα)') +
-      '<label>Ώρες δημοσίευσης</label>' +
-      '<label class="opt"><input type="radio" name="f-times" value="auto"' + (p.times === 'auto' ? ' checked' : '') + '> Αυτόματες: όταν είναι online οι περισσότεροι ακόλουθοί σας</label>' +
-      '<label class="opt"><input type="radio" name="f-times" value="custom"' + (p.times === 'custom' ? ' checked' : '') + '> Δικές μου ώρες</label>' +
+    var h = '<div class="card"><h3>' + T('Τα στοιχεία σας', 'Your details') + '</h3><p class="muted">' + T('Οι αλλαγές ισχύουν αμέσως. Όσα αφορούν τις δημοσιεύσεις μπαίνουν στο επόμενο πρόγραμμα που θα σας στείλουμε για έγκριση.', 'Changes apply immediately. Anything about the posts goes into the next programme we send you for approval.') + '</p>' +
+      inp('f-name', T('Όνομα επιχείρησης', 'Business name'), p.name, T('(όπως θέλετε να φαίνεται)', '(as you want it to appear)')) +
+      inp('f-email', T('Email εγκρίσεων και σύνδεσης', 'Approval and sign-in email'), p.email, '', 'email') +
+      '<div class="muted" id="f-email-w" hidden>' + T('Μετά την αλλαγή, τα προγράμματα έρχονται στο νέο email και μπαίνετε εδώ με αυτό.', 'After the change, programmes go to the new email and you sign in here with it.') + '</div>' +
+      inp('f-appr', T('Άλλα email που μπορούν να εγκρίνουν', 'Other emails that can approve'), p.approvers.join(', '), T('(προαιρετικό, με κόμμα)', '(optional, comma-separated)')) +
+      inp('f-phones', T('Τηλέφωνα που γράφουμε στα posts', 'Phone numbers we put in the posts'), p.phones, T('(προαιρετικό)', '(optional)')) +
+      inp('f-shop', T('Διεύθυνση καταστήματος', 'Shop address'), p.shop_address, T('(οδός, αριθμός, ΤΚ, πόλη)', '(street, number, postcode, city)')) +
+      inp('f-area', T('Περιοχή', 'Area'), p.area, T('(για τα hashtags περιοχής)', '(for local hashtags)')) +
+      inp('f-web', T('Ιστοσελίδα', 'Website'), p.website, T('(προαιρετικό)', '(optional)')) +
+      inp('f-rev', T('Σύνδεσμος για τις κριτικές σας στο Google', 'Link to your Google reviews'), p.reviews, T('(προαιρετικό)', '(optional)')) + howRev() +
+      area('f-about', T('Τι κάνει η επιχείρηση', 'What the business does'), p.about, T('(βασικές υπηρεσίες ή προϊόντα)', '(main services or products)')) +
+      area('f-avoid', T('Τι ΔΕΝ θέλετε να γράφουμε', 'What you do NOT want us to write'), p.avoid, T('(κανόνες του κλάδου, λέξεις, θέματα)', '(industry rules, words, topics)')) +
+      '<label>' + T('Ώρες δημοσίευσης', 'Posting times') + '</label>' +
+      '<label class="opt"><input type="radio" name="f-times" value="auto"' + (p.times === 'auto' ? ' checked' : '') + '> ' + T('Αυτόματες: όταν είναι online οι περισσότεροι ακόλουθοί σας', 'Automatic: when most of your followers are online') + '</label>' +
+      '<label class="opt"><input type="radio" name="f-times" value="custom"' + (p.times === 'custom' ? ' checked' : '') + '> ' + T('Δικές μου ώρες', 'My own times') + '</label>' +
       '<div class="times" id="f-tm"' + (p.times === 'custom' ? '' : ' hidden') + '><span class="muted">posts</span><input id="f-pt" type="time" value="' + esc(p.post_time) + '"><span class="muted">stories</span><input id="f-st" type="time" value="' + esc(p.story_time) + '"></div>' +
-      '<label>Έτοιμα reels (αν μας δίνετε)</label>' + Object.keys(D.reels).map(function (k) {
-        return '<label class="opt"><input type="radio" name="f-reels" value="' + esc(k) + '"' + (p.reels === k ? ' checked' : '') + '> ' + esc(D.reels[k]) + '</label>';
+      '<label>' + T('Έτοιμα reels (αν μας δίνετε)', 'Ready-made reels (if you give us any)') + '</label>' + Object.keys(D.reels).map(function (k) {
+        return '<label class="opt"><input type="radio" name="f-reels" value="' + esc(k) + '"' + (p.reels === k ? ' checked' : '') + '> ' + esc(LANG === 'en' ? (REELS_EN[k] || D.reels[k]) : D.reels[k]) + '</label>';
       }).join('') +
-      '<label>Μουσική <small>(ορχηστρική, με άδεια για εμπορική χρήση)</small></label><div class="mus">' +
-      '<label for="f-music">Ύφος</label><select id="f-music">' + D.music.map(function (m) {
-        return '<option value="' + esc(m) + '"' + (m === p.music ? ' selected' : '') + '>' + esc(MUSIC_TXT[m] || m) + '</option>';
+      '<label>' + T('Μουσική <small>(ορχηστρική, με άδεια για εμπορική χρήση)</small>', 'Music <small>(instrumental, licensed for commercial use)</small>') + '</label><div class="mus">' +
+      '<label for="f-music">' + T('Ύφος', 'Style') + '</label><select id="f-music">' + D.music.map(function (m) {
+        return '<option value="' + esc(m) + '"' + (m === p.music ? ' selected' : '') + '>' + esc(musicTxt(m)) + '</option>';
       }).join('') + '</select>' +
-      yn('f-ms', 'Στα stories', p.music_stories, '', { 'Ναι': 'Ναι, με μουσική στο ίδιο ύφος', 'Όχι': 'Όχι, μόνο η εικόνα' }) + '</div>' +
-      '<button class="btn" id="save">Αποθήκευση</button></div>';
-    h += '<div class="card"><h3>Σελίδα Facebook και Instagram</h3>' + facts([['Facebook', esc(c.accounts.facebook) || '—'], ['Instagram', esc(c.accounts.instagram) || '—']]) +
-      '<details><summary>Αλλάξατε σελίδα ή λογαριασμό;</summary><p class="muted">Γράψτε τη νέα σελίδα. Μετά δώστε μας πρόσβαση σε αυτήν όπως στο σετάρισμα (<a href="../setup.html" target="_blank" rel="noopener">βήμα 2</a>). ' +
-      'Ως τότε οι δημοσιεύσεις συνεχίζουν στην τωρινή.</p>' + inp('r-fb', 'Νέα σελίδα Facebook', '', '(σύνδεσμος ή όνομα)') + inp('r-ig', 'Νέο Instagram', '', '(@)') +
-      inp('r-pn', 'Κάτι άλλο που πρέπει να ξέρουμε;', '', '(προαιρετικό)') + '<button class="btn" data-req="page">Αποστολή αιτήματος</button></details>' +
-      '<p class="muted" style="margin-top:10px">Το λογότυπο το αλλάζετε ανεβάζοντας το νέο στον υποφάκελο «ΛΟΓΟΤΥΠΟ» του ' + (c.folder ? ext(c.folder, 'φακέλου σας') : 'φακέλου σας') + '.</p></div>';
+      yn('f-ms', T('Στα stories', 'In stories'), p.music_stories, '', { 'Ναι': T('Ναι, με μουσική στο ίδιο ύφος', 'Yes, with music in the same style'), 'Όχι': T('Όχι, μόνο η εικόνα', 'No, just the image') }) + '</div>' +
+      '<button class="btn" id="save">' + T('Αποθήκευση', 'Save') + '</button></div>';
+    h += '<div class="card"><h3>' + T('Σελίδα Facebook και Instagram', 'Facebook Page and Instagram') + '</h3>' + facts([['Facebook', esc(c.accounts.facebook) || '—'], ['Instagram', esc(c.accounts.instagram) || '—']]) +
+      '<details><summary>' + T('Αλλάξατε σελίδα ή λογαριασμό;', 'Changed your Page or account?') + '</summary><p class="muted">' +
+      T('Γράψτε τη νέα σελίδα. Μετά δώστε μας πρόσβαση σε αυτήν όπως στο σετάρισμα (<a href="../setup.html" target="_blank" rel="noopener">βήμα 2</a>). ', 'Enter the new Page. Then give us access to it as in the setup (<a href="../setup.html?lang=en" target="_blank" rel="noopener">step 2</a>). ') +
+      T('Ως τότε οι δημοσιεύσεις συνεχίζουν στην τωρινή.', 'Until then, posts continue on the current one.') + '</p>' + inp('r-fb', T('Νέα σελίδα Facebook', 'New Facebook Page'), '', T('(σύνδεσμος ή όνομα)', '(link or name)')) + inp('r-ig', T('Νέο Instagram', 'New Instagram'), '', '(@)') +
+      inp('r-pn', T('Κάτι άλλο που πρέπει να ξέρουμε;', 'Anything else we should know?'), '', T('(προαιρετικό)', '(optional)')) + '<button class="btn" data-req="page">' + T('Αποστολή αιτήματος', 'Send request') + '</button></details>' +
+      '<p class="muted" style="margin-top:10px">' + (LANG === 'en' ? 'To change the logo, upload the new one to the «ΛΟΓΟΤΥΠΟ» (logo) subfolder of ' + (c.folder ? ext(c.folder, 'your folder') : 'your folder') :
+        'Το λογότυπο το αλλάζετε ανεβάζοντας το νέο στον υποφάκελο «ΛΟΓΟΤΥΠΟ» του ' + (c.folder ? ext(c.folder, 'φακέλου σας') : 'φακέλου σας')) + '.</p></div>';
     var bl = c.bill;
-    h += '<div class="card"><h3>Στοιχεία τιμολόγησης</h3>' + facts([['Επωνυμία', esc(bl.name) || '—'], ['ΑΦΜ', esc(bl.afm) || '—'], ['ΔΟΥ', esc(bl.doy) || '—'], ['Διεύθυνση', esc(bl.address) || '—']]) +
-      '<details><summary>Αλλαγή στοιχείων τιμολόγησης</summary>' + inp('b-name', 'Επωνυμία', bl.name) + inp('b-afm', 'ΑΦΜ', bl.afm) + inp('b-doy', 'ΔΟΥ', bl.doy) +
-      inp('b-addr', 'Διεύθυνση έδρας', bl.address, '(οδός, αριθμός, ΤΚ, πόλη)') + '<p class="muted">Ισχύουν από το επόμενο παραστατικό.</p><button class="btn" data-req="billing">Αποστολή</button></details></div>';
-    h += '<div class="card"><h3>Κάτι άλλο;</h3>' + area('r-msg', 'Γράψτε μας τι θέλετε να αλλάξουμε', '') + '<button class="btn" data-req="other">Αποστολή</button></div>';
+    h += '<div class="card"><h3>' + T('Στοιχεία τιμολόγησης', 'Invoicing details') + '</h3>' + facts([[T('Επωνυμία', 'Company name'), esc(bl.name) || '—'], [T('ΑΦΜ', 'VAT number'), esc(bl.afm) || '—'], [T('ΔΟΥ', 'Tax office'), esc(bl.doy) || '—'], [T('Διεύθυνση', 'Address'), esc(bl.address) || '—']]) +
+      '<details><summary>' + T('Αλλαγή στοιχείων τιμολόγησης', 'Change invoicing details') + '</summary>' + inp('b-name', T('Επωνυμία', 'Company name'), bl.name) + inp('b-afm', T('ΑΦΜ', 'VAT number'), bl.afm) + inp('b-doy', T('ΔΟΥ', 'Tax office'), bl.doy) +
+      inp('b-addr', T('Διεύθυνση έδρας', 'Registered address'), bl.address, T('(οδός, αριθμός, ΤΚ, πόλη)', '(street, number, postcode, city)')) + '<p class="muted">' + T('Ισχύουν από το επόμενο παραστατικό.', 'They apply from the next invoice.') + '</p><button class="btn" data-req="billing">' + T('Αποστολή', 'Send') + '</button></details></div>';
+    h += '<div class="card"><h3>' + T('Κάτι άλλο;', 'Anything else?') + '</h3>' + area('r-msg', T('Γράψτε μας τι θέλετε να αλλάξουμε', 'Tell us what you would like us to change'), '') + '<button class="btn" data-req="other">' + T('Αποστολή', 'Send') + '</button></div>';
     var L = c.log || [];
-    if (L.length) h += '<h2>Ιστορικό αλλαγών</h2><div class="card">' + L.map(function (x) {
-      return '<div class="item"><div class="t">' + esc(x.title) + ' ' + (x.kind === 'request' ? tag(x.status === 'done' ? 'έγινε' : 'σε εξέλιξη', x.status === 'done' ? 'ok' : 'y') : '') + '</div>' +
+    if (L.length) h += '<h2>' + T('Ιστορικό αλλαγών', 'Change history') + '</h2><div class="card">' + L.map(function (x) {
+      return '<div class="item"><div class="t">' + esc(x.title) + ' ' + (x.kind === 'request' ? tag(x.status === 'done' ? T('έγινε', 'done') : T('σε εξέλιξη', 'in progress'), x.status === 'done' ? 'ok' : 'y') : '') + '</div>' +
         '<div class="muted">' + athens(x.at) + '</div><div class="c">' + (x.lines || []).map(esc).join('\n') + '</div></div>';
     }).join('') + '</div>';
     return h;
@@ -264,79 +293,91 @@ var API = 'https://script.google.com/macros/s/AKfycby0Y9ODJM97SqPltW2Ig07dYkwZih
       ['Ναι', 'Όχι'].map(function (x) { return '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + esc((txt && txt[x]) || x) + '</option>'; }).join('') + '</select>';
   }
   // «Πώς το βρίσκω;» κάτω από τον σύνδεσμο κριτικών Google (ίδιο κείμενο με τη φόρμα σεταρίσματος)
-  var HOWTO_REV = '<details class="how"><summary>Πώς το βρίσκω;</summary><div><p>Είναι ο σύνδεσμος που ανοίγει κατευθείαν τη φόρμα κριτικής της επιχείρησής σας. Μοιάζει με <b>https://g.page/r/…/review</b>. Χρειάζεστε τον λογαριασμό Google που διαχειρίζεται την επιχείρηση στο Google.</p><ol><li><b>Υπολογιστής:</b> συνδεθείτε με αυτόν τον λογαριασμό, ψάξτε στο Google το όνομα της επιχείρησής σας και πατήστε «Ζητήστε κριτικές». Αντιγράψτε τον σύνδεσμο.</li><li><b>Κινητό (Χάρτες Google):</b> με τον ίδιο λογαριασμό, πατήστε τη φωτογραφία σας πάνω δεξιά → «Τα προφίλ επιχείρησής σας» → η επιχείρηση → «Λάβετε περισσότερες κριτικές» (στις Κριτικές ή στους Πελάτες) → αντιγραφή.</li></ol><p>Όχι το «Κοινοποίηση» των Χαρτών: ανοίγει το προφίλ, όχι τη φόρμα κριτικής. Αν δεν τα καταφέρετε, γράψτε μας από το «Κάτι άλλο;» πιο κάτω.</p></div></details>';
+  var HOWTO_REV = { el: '<details class="how"><summary>Πώς το βρίσκω;</summary><div><p>Είναι ο σύνδεσμος που ανοίγει κατευθείαν τη φόρμα κριτικής της επιχείρησής σας. Μοιάζει με <b>https://g.page/r/…/review</b>. Χρειάζεστε τον λογαριασμό Google που διαχειρίζεται την επιχείρηση στο Google.</p><ol><li><b>Υπολογιστής:</b> συνδεθείτε με αυτόν τον λογαριασμό, ψάξτε στο Google το όνομα της επιχείρησής σας και πατήστε «Ζητήστε κριτικές». Αντιγράψτε τον σύνδεσμο.</li><li><b>Κινητό (Χάρτες Google):</b> με τον ίδιο λογαριασμό, πατήστε τη φωτογραφία σας πάνω δεξιά → «Τα προφίλ επιχείρησής σας» → η επιχείρηση → «Λάβετε περισσότερες κριτικές» (στις Κριτικές ή στους Πελάτες) → αντιγραφή.</li></ol><p>Όχι το «Κοινοποίηση» των Χαρτών: ανοίγει το προφίλ, όχι τη φόρμα κριτικής. Αν δεν τα καταφέρετε, γράψτε μας από το «Κάτι άλλο;» πιο κάτω.</p></div></details>',
+    en: '<details class="how"><summary>How do I find it?</summary><div><p>It is the link that opens your business’s review form directly. It looks like <b>https://g.page/r/…/review</b>. You need the Google account that manages the business on Google.</p><ol><li><b>Computer:</b> sign in with that account, search Google for your business name and click “Ask for reviews”. Copy the link.</li><li><b>Phone (Google Maps):</b> with the same account, tap your photo at the top right → “Your business profiles” → the business → “Get more reviews” (under Reviews or Customers) → copy.</li></ol><p>Not the Maps “Share” button: it opens the profile, not the review form. If you can’t manage it, write to us under “Anything else?” below.</p></div></details>' };
+  function howRev() { return HOWTO_REV[LANG]; }
   // Ύφος μουσικής: τι γράφει η επιλογή (η τιμή μένει ίδια με τη φόρμα σεταρίσματος)
   var MUSIC_TXT = { 'αφήστε το σε εμάς': 'Αφήστε το σε εμάς', 'Ήρεμη': 'Ήρεμη, χαλαρή', 'Ζωντανή': 'Ζωντανή, με ρυθμό',
     'Κομψή': 'Κομψή, εκλεπτυσμένη', 'Χαρούμενη': 'Χαρούμενη, παιχνιδιάρικη', 'Χωρίς μουσική': 'Χωρίς μουσική στα reels' };
+  var MUSIC_EN = { 'αφήστε το σε εμάς': 'Leave it to us', 'Ήρεμη': 'Calm, relaxed', 'Ζωντανή': 'Lively, upbeat',
+    'Κομψή': 'Elegant, refined', 'Χαρούμενη': 'Cheerful, playful', 'Χωρίς μουσική': 'No music in reels' };
+  function musicTxt(m) { return (LANG === 'en' ? MUSIC_EN[m] : MUSIC_TXT[m]) || m; }
+  // Έτοιμα reels: τα κείμενα έρχονται ελληνικά από τον server (CLI_.REELS)· τα αγγλικά εδώ, με το ίδιο κλειδί
+  var REELS_EN = { fill_reel_slots_then_posts_then_next_month: 'In place of our own reels, anything left over the next month',
+    all_in_month: 'All within the same month, with more posts' };
   function radio(n) { var x = document.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ''; }
   function saveInfo(btn) {
     var f = { name: $('f-name').value, email: $('f-email').value, approvers: $('f-appr').value, phones: $('f-phones').value, shop_address: $('f-shop').value,
       area: $('f-area').value, website: $('f-web').value, reviews: $('f-rev').value, about: $('f-about').value, avoid: $('f-avoid').value,
       times: radio('f-times'), post_time: $('f-pt').value, story_time: $('f-st').value, reels: radio('f-reels'), music: $('f-music').value,
       music_stories: $('f-ms').value };
-    btn.disabled = true; btn.textContent = 'Μια στιγμή…';
+    btn.disabled = true; btn.textContent = T('Μια στιγμή…', 'One moment…');
     call('save', { fields: f }, function (r) {
       if (r.relogin) { S = null; D = null; store('okp_client', null); store('okp_client_email', f.email.trim()); showLogin(r.message); return; }
       NOTE = r.message; refresh();
-    }, function (m) { flash(m); btn.disabled = false; btn.textContent = 'Αποθήκευση'; });
+    }, function (m) { flash(m); btn.disabled = false; btn.textContent = T('Αποθήκευση', 'Save'); });
   }
   function sendReq(btn) {
     var k = btn.getAttribute('data-req'), d = {};
     if (k === 'page') d = { facebook: $('r-fb').value, instagram: $('r-ig').value, note: $('r-pn').value };
     if (k === 'billing') d = { name: $('b-name').value, afm: $('b-afm').value, doy: $('b-doy').value, address: $('b-addr').value };
     if (k === 'other') d = { message: $('r-msg').value };
-    btn.disabled = true; btn.textContent = 'Μια στιγμή…';
+    btn.disabled = true; btn.textContent = T('Μια στιγμή…', 'One moment…');
     call('request', { kind: k, data: d }, function (r) { NOTE = r.message; refresh(); },
-      function (m) { flash(m); btn.disabled = false; btn.textContent = k === 'page' ? 'Αποστολή αιτήματος' : 'Αποστολή'; });
+      function (m) { flash(m); btn.disabled = false; btn.textContent = k === 'page' ? T('Αποστολή αιτήματος', 'Send request') : T('Αποστολή', 'Send'); });
   }
 
   // ------------------------------------------------------------------ πακέτο και πληρωμές
   function vPlan() {
     var c = C(), b = c.billing, pc = c.plan_change, cur = planName(), ch = b && b.change;
-    var h = '<div class="card"><h3>Το πακέτο σας</h3>' + facts([['Πακέτο', esc(cur) || '—'], ['Κατάσταση', esc(subLine()[0])],
-      ['Ποσό', b && b.amount_eur && !b.offer ? eur(b.amount_eur) + ' τον μήνα με ΦΠΑ' : ''], ['Αλλαγή', ch ? esc(ch.plan) + ' (ισχύει: ' + esc(ch.from_label) + ')' : '']]);
+    var h = '<div class="card"><h3>' + T('Το πακέτο σας', 'Your plan') + '</h3>' + facts([[T('Πακέτο', 'Plan'), esc(pn(cur)) || '—'], [T('Κατάσταση', 'Status'), esc(subLine()[0])],
+      [T('Ποσό', 'Amount'), b && b.amount_eur && !b.offer ? eur(b.amount_eur) + T(' τον μήνα με ΦΠΑ', ' a month incl. VAT') : ''], [T('Αλλαγή', 'Change'), ch ? esc(pn(ch.plan)) + T(' (ισχύει: ', ' (applies from: ') + esc(ch.from_label) + ')' : '']]);
     if (pc.state === 'active') {
-      h += '<label>Αλλαγή πακέτου</label>' + D.plans.map(function (p) {
+      h += '<label>' + T('Αλλαγή πακέτου', 'Change plan') + '</label>' + D.plans.map(function (p) {
         var on = ch ? p.name === ch.plan : p.name === cur;
-        return '<label class="pl"><input type="radio" name="p-plan" value="' + esc(p.name) + '"' + (on ? ' checked' : '') + '><span><b>' + esc(p.name) + '</b> · €' + p.net + ' + ΦΠΑ τον μήνα' +
-          (p.name === cur ? ' <i>(τρέχον)</i>' : '') + '<br><span class="muted">' + p.week + ' posts και ' + p.week + ' stories την εβδομάδα</span></span></label>';
-      }).join('') + '<p class="muted">Ισχύει από ' + esc(pc.from_for) + ': το πρόγραμμα και η χρέωση εκείνης της περιόδου βγαίνουν με το νέο πακέτο. Ως τότε όλα μένουν ως έχουν. Χωρίς αναλογικές χρεώσεις ή επιστροφές.</p>' +
-        '<button class="btn" id="plan">Αλλαγή πακέτου</button>';
+        // value = το ελληνικό όνομα (αυτό καταλαβαίνει ο server)· φαίνεται το label στη γλώσσα του πελάτη
+        return '<label class="pl"><input type="radio" name="p-plan" value="' + esc(p.name) + '"' + (on ? ' checked' : '') + '><span><b>' + esc(p.label || pn(p.name)) + '</b> · €' + p.net + T(' + ΦΠΑ τον μήνα', ' + VAT a month') +
+          (p.name === cur ? ' <i>' + T('(τρέχον)', '(current)') + '</i>' : '') + '<br><span class="muted">' + p.week + T(' posts και ', ' posts and ') + p.week + T(' stories την εβδομάδα', ' stories a week') + '</span></span></label>';
+      }).join('') + '<p class="muted">' + (LANG === 'en' ? 'Applies from ' + esc(pc.from_for) + ': the programme and the charge for that period are made with the new plan. Until then everything stays as it is. No pro-rata charges or refunds.' :
+        'Ισχύει από ' + esc(pc.from_for) + ': το πρόγραμμα και η χρέωση εκείνης της περιόδου βγαίνουν με το νέο πακέτο. Ως τότε όλα μένουν ως έχουν. Χωρίς αναλογικές χρεώσεις ή επιστροφές.') + '</p>' +
+        '<button class="btn" id="plan">' + T('Αλλαγή πακέτου', 'Change plan') + '</button>';
     } else {
-      var why = { unpaid: 'Υπάρχει πληρωμή σε εκκρεμότητα: μόλις γίνει, μπορείτε να αλλάξετε πακέτο από εδώ.',
-        ends: 'Η συνδρομή σας σταματά, οπότε δεν αλλάζει πακέτο. Γράψτε μας αν θέλετε να συνεχίσουμε.' }[pc.state] ||
-        (c.free ? 'Για αλλαγή πακέτου γράψτε μας στο <a href="mailto:okpublisher.gr@gmail.com">okpublisher.gr@gmail.com</a>.' :
-          'Το πακέτο το διαλέγετε με τον σύνδεσμο πληρωμής που σας στέλνουμε με email. Μετά την πρώτη πληρωμή το αλλάζετε από εδώ.');
+      var why = { unpaid: T('Υπάρχει πληρωμή σε εκκρεμότητα: μόλις γίνει, μπορείτε να αλλάξετε πακέτο από εδώ.', 'There is a pending payment: once it is made, you can change plan here.'),
+        ends: T('Η συνδρομή σας σταματά, οπότε δεν αλλάζει πακέτο. Γράψτε μας αν θέλετε να συνεχίσουμε.', 'Your subscription is ending, so the plan cannot change. Write to us if you would like to continue.') }[pc.state] ||
+        (c.free ? T('Για αλλαγή πακέτου γράψτε μας στο <a href="mailto:okpublisher.gr@gmail.com">okpublisher.gr@gmail.com</a>.', 'To change plan, write to us at <a href="mailto:okpublisher.gr@gmail.com">okpublisher.gr@gmail.com</a>.') :
+          T('Το πακέτο το διαλέγετε με τον σύνδεσμο πληρωμής που σας στέλνουμε με email. Μετά την πρώτη πληρωμή το αλλάζετε από εδώ.', 'You choose the plan with the payment link we send you by email. After the first payment you can change it here.'));
       h += '<p class="muted">' + why + '</p>';
     }
     h += '</div>';
-    if (c.stop.state === 'active') h += '<div class="card"><h3>Διακοπή συνδρομής</h3><p class="muted">Αν τη διακόψετε σήμερα, οι δημοσιεύσεις συνεχίζονται ως και ' + esc(c.stop.after_for) +
-      ' και μετά δεν γίνεται καμία άλλη χρέωση.</p><button class="btn warn" id="stop">Διακοπή συνδρομής</button></div>';
-    else if (c.stop.state === 'stopped') h += '<div class="card muted">Η συνδρομή σας σταματά μετά ' + esc(c.stop.after_for) + '. Αν αλλάξατε γνώμη, γράψτε μας στο okpublisher.gr@gmail.com.</div>';
+    if (c.stop.state === 'active') h += '<div class="card"><h3>' + T('Διακοπή συνδρομής', 'Cancel subscription') + '</h3><p class="muted">' + (LANG === 'en' ? 'If you cancel today, posts continue up to and including ' + esc(c.stop.after_for) + ' and after that there are no further charges.' :
+      'Αν τη διακόψετε σήμερα, οι δημοσιεύσεις συνεχίζονται ως και ' + esc(c.stop.after_for) + ' και μετά δεν γίνεται καμία άλλη χρέωση.') + '</p><button class="btn warn" id="stop">' + T('Διακοπή συνδρομής', 'Cancel subscription') + '</button></div>';
+    else if (c.stop.state === 'stopped') h += '<div class="card muted">' + (LANG === 'en' ? 'Your subscription ends after ' + esc(c.stop.after_for) + '. If you have changed your mind, write to us at okpublisher.gr@gmail.com.' :
+      'Η συνδρομή σας σταματά μετά ' + esc(c.stop.after_for) + '. Αν αλλάξατε γνώμη, γράψτε μας στο okpublisher.gr@gmail.com.') + '</div>';
     return h;
   }
   function vPay() {
     var P = C().payments || [], b = C().billing;
-    return '<div class="card"><h3>Πληρωμές</h3>' + facts([['Επόμενη χρέωση', b && b.card && b.next_date && !b.offer ? dmy(b.next_date) + ' · ' + eur(b.amount_eur) : '']]) +
+    return '<div class="card"><h3>' + T('Πληρωμές', 'Payments') + '</h3>' + facts([[T('Επόμενη χρέωση', 'Next charge'), b && b.card && b.next_date && !b.offer ? dmy(b.next_date) + ' · ' + eur(b.amount_eur) : '']]) +
       (P.length ? P.map(function (p) {
         return '<div class="item"><div class="t">' + esc(p.period) + ' · ' + (p.amount === '' ? '' : eur(p.amount)) + '</div><div class="muted">' + athens(p.at, false) +
           (p.plan ? ' · ' + esc(p.plan) : '') + (p.pay ? ' · ' + esc(p.pay) : '') + '</div></div>';
-      }).join('') : '<p class="muted">Δεν υπάρχει πληρωμή ακόμα.</p>') +
-      '<p class="muted">Το παραστατικό κάθε πληρωμής σας έρχεται με email. Για αντίγραφο, γράψτε μας στο okpublisher.gr@gmail.com.</p></div>';
+      }).join('') : '<p class="muted">' + T('Δεν υπάρχει πληρωμή ακόμα.', 'No payments yet.') + '</p>') +
+      '<p class="muted">' + T('Το παραστατικό κάθε πληρωμής σας έρχεται με email. Για αντίγραφο, γράψτε μας στο okpublisher.gr@gmail.com.', 'The invoice for each payment comes to you by email. For a copy, write to us at okpublisher.gr@gmail.com.') + '</p></div>';
   }
   function vRef() {
     var r = C().referral;
-    if (!r || !r.link) return '<div class="card muted">Ο σύνδεσμος σύστασης δεν είναι διαθέσιμος.</div>';
-    return '<div class="card"><h3>Συστήστε μας</h3><p>Για κάθε επιχείρηση που ξεκινά από τον σύνδεσμό σας και πληρώνει τον πρώτο της μήνα, έχετε <b>' + eur(r.unit_eur || 186) + ' (με ΦΠΑ) έκπτωση</b> στην επόμενη χρέωσή σας.</p>' +
-      '<div class="mylink">' + esc(r.link) + '</div><div class="r2"><button class="btn s" data-copy="' + esc(r.link) + '">Αντιγραφή</button>' +
-      (navigator.share ? '<button class="btn s" data-share="' + esc(r.link) + '">Αποστολή…</button>' : '') + '<button class="btn s" id="qrb">QR</button></div>' +
-      '<div class="qr" id="qr" hidden></div>' + facts([['Συστάσεις', String(r.count || 0)], ['Έκπτωση σε αναμονή', r.credit_eur ? eur(r.credit_eur) : '']]) + '</div>';
+    if (!r || !r.link) return '<div class="card muted">' + T('Ο σύνδεσμος σύστασης δεν είναι διαθέσιμος.', 'The referral link is not available.') + '</div>';
+    return '<div class="card"><h3>' + T('Συστήστε μας', 'Recommend us') + '</h3><p>' + (LANG === 'en' ? 'For every business that starts from your link and pays its first month, you get <b>' + eur(r.unit_eur || 186) + ' (incl. VAT) off</b> your next charge.' :
+      'Για κάθε επιχείρηση που ξεκινά από τον σύνδεσμό σας και πληρώνει τον πρώτο της μήνα, έχετε <b>' + eur(r.unit_eur || 186) + ' (με ΦΠΑ) έκπτωση</b> στην επόμενη χρέωσή σας.') + '</p>' +
+      '<div class="mylink">' + esc(r.link) + '</div><div class="r2"><button class="btn s" data-copy="' + esc(r.link) + '">' + T('Αντιγραφή', 'Copy') + '</button>' +
+      (navigator.share ? '<button class="btn s" data-share="' + esc(r.link) + '">' + T('Αποστολή…', 'Share…') + '</button>' : '') + '<button class="btn s" id="qrb">QR</button></div>' +
+      '<div class="qr" id="qr" hidden></div>' + facts([[T('Συστάσεις', 'Referrals'), String(r.count || 0)], [T('Έκπτωση σε αναμονή', 'Discount pending'), r.credit_eur ? eur(r.credit_eur) : '']]) + '</div>';
   }
 
   // ------------------------------------------------------------------ κουμπιά
   function confirmTwice(btn, label, fn) {
-    if (!btn.getAttribute('data-sure')) { btn.setAttribute('data-sure', '1'); btn.textContent = 'Σίγουρα; Πατήστε ξανά'; return; }
-    btn.disabled = true; btn.textContent = 'Μια στιγμή…';
+    if (!btn.getAttribute('data-sure')) { btn.setAttribute('data-sure', '1'); btn.textContent = T('Σίγουρα; Πατήστε ξανά', 'Sure? Tap again'); return; }
+    btn.disabled = true; btn.textContent = T('Μια στιγμή…', 'One moment…');
     fn(function (m) { flash(m); btn.disabled = false; btn.removeAttribute('data-sure'); btn.textContent = label; });
   }
   function bind() {
@@ -348,26 +389,26 @@ var API = 'https://script.google.com/macros/s/AKfycby0Y9ODJM97SqPltW2Ig07dYkwZih
     if ($('plan')) $('plan').onclick = function () {
       var b = this, p = radio('p-plan');
       if (!p) return;
-      confirmTwice(b, 'Αλλαγή πακέτου', function (fail) { call('plan', { plan: p }, function (r) { NOTE = r.message; refresh(); }, fail); });
+      confirmTwice(b, T('Αλλαγή πακέτου', 'Change plan'), function (fail) { call('plan', { plan: p }, function (r) { NOTE = r.message; refresh(); }, fail); });
     };
     if ($('stop')) $('stop').onclick = function () {
       var b = this;
-      confirmTwice(b, 'Διακοπή συνδρομής', function (fail) { call('stop', {}, function (r) { NOTE = r.message; refresh(); }, fail); });
+      confirmTwice(b, T('Διακοπή συνδρομής', 'Cancel subscription'), function (fail) { call('stop', {}, function (r) { NOTE = r.message; refresh(); }, fail); });
     };
     Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (el) {
       el.onclick = function () {
-        var t = el.getAttribute('data-copy'), done = function () { el.textContent = 'Αντιγράφηκε ✓'; setTimeout(function () { el.textContent = 'Αντιγραφή'; }, 2000); };
+        var t = el.getAttribute('data-copy'), done = function () { el.textContent = T('Αντιγράφηκε ✓', 'Copied ✓'); setTimeout(function () { el.textContent = T('Αντιγραφή', 'Copy'); }, 2000); };
         try { navigator.clipboard.writeText(t).then(done, done); } catch (e) { done(); }
       };
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-share]'), function (el) {
-      el.onclick = function () { try { navigator.share({ title: 'okpublisher', text: 'Posts, reels και stories για την επιχείρησή σας, με ένα ΟΚ τον μήνα:', url: el.getAttribute('data-share') }); } catch (e) { /* ακυρώθηκε */ } };
+      el.onclick = function () { try { navigator.share({ title: 'okpublisher', text: T('Posts, reels και stories για την επιχείρησή σας, με ένα ΟΚ τον μήνα:', 'Posts, reels and stories for your business, with one OK a month:'), url: el.getAttribute('data-share') }); } catch (e) { /* ακυρώθηκε */ } };
     });
     if ($('qrb')) $('qrb').onclick = function () {
       var box = $('qr');
       if (!box.innerHTML) {
         try { var q = qrcode(0, 'M'); q.addData(C().referral.link); q.make(); box.innerHTML = '<img src="' + q.createDataURL(8, 2) + '" alt="QR" width="200" height="200">'; }
-        catch (e) { box.textContent = 'Δεν βγήκε QR.'; }
+        catch (e) { box.textContent = T('Δεν βγήκε QR.', 'Could not create the QR code.'); }
       }
       box.hidden = !box.hidden;
     };
