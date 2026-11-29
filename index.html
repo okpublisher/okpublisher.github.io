@@ -184,6 +184,28 @@ textarea{min-height:110px;resize:vertical}
 .partner .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 48px;align-items:end}
 .partner p.t{color:var(--mut);margin-bottom:16px}
 @media(max-width:860px){.partner .in{grid-template-columns:1fr}}
+/* αληθινές σελίδες (case studies): «κινητό» με πλέγμα από αληθινές αναρτήσεις, χωρίς embed της Meta (χωρίς cookies) */
+.cases{background:var(--lav)}
+.cases .lede{color:var(--mut);margin-top:12px;max-width:62ch}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px;align-items:stretch}
+.case{background:#fff;border-radius:26px;padding:14px 14px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 var(--line)}
+.phone{border-radius:18px;border:2px solid var(--ink);overflow:hidden;background:#fff}
+.igh{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.igh img{width:40px;height:40px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #E1306C}
+.igh b{display:block;font-size:15px;line-height:1.2}
+.igh small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+.igg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#fff}
+.igg img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.case .who{align-self:flex-start;font:800 12px Manrope,sans-serif;padding:4px 10px;border-radius:999px;background:var(--lav);color:var(--v)}
+.case h3{font-size:21px}
+.case .what{color:var(--mut);font-size:15px;margin-top:-6px}
+.cf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cf div{background:var(--lav);border-radius:12px;padding:8px 10px}
+.cf b{display:block;font:800 22px/1.1 "M PLUS Rounded 1c",sans-serif}
+.cf span{font-size:12px;color:var(--mut);line-height:1.25;display:block}
+.case .btn{margin-top:auto;justify-content:center;min-height:44px;font-size:15px}
+@media(max-width:900px){.cs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px;margin-right:calc(-1*max(5vw,16px))}
+  .case{flex:0 0 min(84%,360px);scroll-snap-align:start}}
 footer{background:var(--ink);color:#C9C3E6;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 footer a{color:#fff}
@@ -195,6 +217,7 @@ footer a{color:#fff}
   <div class="links">
     <a href="#how"><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></a>
     <a href="#gain"><span class="el">Τι κερδίζετε</span><span class="en">What you gain</span></a>
+    <a href="#cases"><span class="el">Παραδείγματα</span><span class="en">Examples</span></a>
     <a href="#compare"><span class="el">Σύγκριση</span><span class="en">Compare</span></a>
     <a href="#plans"><span class="el">Πακέτα</span><span class="en">Plans</span></a>
     <a href="#faq"><span class="el">Ερωτήσεις</span><span class="en">FAQ</span></a>
@@ -291,6 +314,41 @@ footer a{color:#fff}
     <div><h3><span class="el">Ήσυχο κεφάλι</span><span class="en">Peace of mind</span></h3><p><span class="el">Το υλικό μένει στο δικό σας Drive. Πρόσωπα που δεν πρέπει να φαίνονται θολώνονται. Τίποτα δεν βγαίνει χωρίς το ΟΚ σας.</span><span class="en">Your material stays in your own Drive. Faces that should not be shown are blurred. Nothing goes out without your OK.</span></p></div>
   </div>
   <div class="addon acct"><div><p class="lbl"><span class="el">Ο λογαριασμός σας</span><span class="en">Your account</span></p><h3><span class="el">Βλέπετε τα πάντα, αλλάζετε ό,τι θέλετε</span><span class="en">See everything, change anything</span></h3><p><span class="el">Από το κινητό ή τον υπολογιστή: τι έρχεται και τι δημοσιεύτηκε, το πακέτο, τις πληρωμές και τον σύνδεσμο σύστασης. Αλλάζετε μόνοι σας στοιχεία, email εγκρίσεων, τηλέφωνα, διεύθυνση, ώρες, μουσική ή πακέτο, χωρίς να μας γράψετε. Μπαίνετε με το email σας, χωρίς κωδικό πρόσβασης.</span><span class="en">From your phone or computer: what is coming up and what went out, your plan, payments and referral link. Change your details, approval email, phone numbers, address, posting times, music or plan yourself, without writing to us. Sign in with your email, no password.</span></p></div><a class="btn v" href="client/"><span class="el">Ο λογαριασμός μου</span><span class="en">My account</span></a></div>
+</div></section>
+
+<section class="band cases" id="cases"><div class="in">
+  <p class="kick"><span class="el">Αληθινές σελίδες</span><span class="en">Real pages</span></p>
+  <h2><span class="el">Μας εμπιστεύονται ήδη.</span><span class="en">They already trust us.</span></h2>
+  <p class="lede"><span class="el">Αληθινές σελίδες σε τρεις διαφορετικούς χώρους. Ό,τι βλέπετε φτιάχτηκε και δημοσιεύτηκε με το ίδιο σύστημα που θα έχετε κι εσείς, με ένα ΟΚ τον μήνα.</span><span class="en">Real pages in three different fields. Everything you see was made and published with the same system you will get, with one OK a month.</span></p>
+  <div class="cs">
+    <article class="case">
+      <div class="phone" role="img" aria-label="Αναρτήσεις της NDT Event Production στο Instagram"><div class="igh"><img src="img/cases/ndt-av.png" alt=""><div><b>newdjsteam</b><small>NDT Event Production</small></div></div>
+        <div class="igg"><img src="img/cases/ndt-1.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/ndt-2.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/ndt-3.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/ndt-4.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/ndt-5.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/ndt-6.jpg" alt="" loading="lazy" width="320" height="400"></div></div>
+      <span class="who"><span class="el">Events</span><span class="en">Events</span></span>
+      <h3>NDT Event Production</h3>
+      <p class="what"><span class="el">Ήχος, φως και DJ για εταιρικά events.</span><span class="en">Sound, light and DJs for corporate events.</span></p>
+      <div class="cf"><div><b>13</b><span><span class="el">αναρτήσεις τον μήνα</span><span class="en">posts a month</span></span></div><div><b>13</b><span><span class="el">stories τον μήνα</span><span class="en">stories a month</span></span></div><div><b>1</b><span><span class="el">email έγκρισης τον μήνα</span><span class="en">approval email a month</span></span></div></div>
+      <a class="btn v" href="https://www.instagram.com/newdjsteam/" target="_blank" rel="noopener"><span class="el">Δείτε το στο Instagram</span><span class="en">See it on Instagram</span> →</a>
+    </article>
+    <article class="case">
+      <div class="phone" role="img" aria-label="Αναρτήσεις των Amaze DJs στο Instagram"><div class="igh"><img src="img/cases/amaze-av.png" alt=""><div><b>amaze.djs</b><small>Amaze DJs</small></div></div>
+        <div class="igg"><img src="img/cases/amaze-1.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/amaze-2.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/amaze-3.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/amaze-4.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/amaze-5.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/amaze-6.jpg" alt="" loading="lazy" width="320" height="400"></div></div>
+      <span class="who"><span class="el">Γάμοι</span><span class="en">Weddings</span></span>
+      <h3>Amaze DJs</h3>
+      <p class="what"><span class="el">Μουσική για γάμους, και για ζευγάρια από το εξωτερικό.</span><span class="en">Wedding music, also for couples from abroad.</span></p>
+      <div class="cf"><div><b>13</b><span><span class="el">αναρτήσεις τον μήνα</span><span class="en">posts a month</span></span></div><div><b>13</b><span><span class="el">stories τον μήνα</span><span class="en">stories a month</span></span></div><div><b>1</b><span><span class="el">email έγκρισης τον μήνα</span><span class="en">approval email a month</span></span></div></div>
+      <a class="btn v" href="https://www.instagram.com/amaze.djs/" target="_blank" rel="noopener"><span class="el">Δείτε το στο Instagram</span><span class="en">See it on Instagram</span> →</a>
+    </article>
+    <article class="case">
+      <div class="phone" role="img" aria-label="Αναρτήσεις του Learning &amp; Sensory Ωραιόκαστρο στο Instagram"><div class="igh"><img src="img/cases/ls-av.png" alt=""><div><b>learning.sensory.or</b><small>Learning &amp; Sensory Ωραιόκαστρο</small></div></div>
+        <div class="igg"><img src="img/cases/ls-1.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/ls-2.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/ls-3.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/ls-4.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/ls-5.jpg" alt="" loading="lazy" width="320" height="400"><img src="img/cases/ls-6.jpg" alt="" loading="lazy" width="320" height="400"></div></div>
+      <span class="who"><span class="el">Θεραπείες παιδιών</span><span class="en">Children's therapy</span></span>
+      <h3>Learning &amp; Sensory Ωραιόκαστρο</h3>
+      <p class="what"><span class="el">Κέντρο ειδικών θεραπειών για παιδιά και εφήβους.</span><span class="en">Special therapies centre for children and teenagers.</span></p>
+      <div class="cf"><div><b>17</b><span><span class="el">αναρτήσεις τον μήνα</span><span class="en">posts a month</span></span></div><div><b>31</b><span><span class="el">stories τον μήνα</span><span class="en">stories a month</span></span></div><div><b>1</b><span><span class="el">email έγκρισης τον μήνα</span><span class="en">approval email a month</span></span></div></div>
+      <a class="btn v" href="https://www.instagram.com/learning.sensory.or/" target="_blank" rel="noopener"><span class="el">Δείτε το στο Instagram</span><span class="en">See it on Instagram</span> →</a>
+    </article>
+  </div>
 </div></section>
 
 <section class="band cmp" id="compare"><div class="in">
