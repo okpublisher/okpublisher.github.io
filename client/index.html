@@ -149,12 +149,17 @@ var API = 'https://script.google.com/macros/s/AKfycby0Y9ODJM97SqPltW2Ig07dYkwZih
   }
   function showPin(msg) {
     var em = load('okp_client_email') || '';
-    $('main').innerHTML = '<div class="card login"><h3>' + T('Κωδικός', 'Code') + '</h3><p class="muted">' + T('Γράψτε τον 6ψήφιο κωδικό που στάλθηκε στο <b>', 'Enter the 6-digit code sent to <b>') + esc(em) + '</b>. ' +
-      T('Ισχύει 15 λεπτά. (Ή πατήστε τον σύνδεσμο του email.) Αν δεν ήρθε σε λίγα λεπτά, κοιτάξτε και στα ανεπιθύμητα.', 'It is valid for 15 minutes. (Or tap the link in the email.) If it has not arrived in a few minutes, check your spam folder too.') + '</p>' +
+    // Ίδιο κείμενο για όλους: δεν φαίνεται αν το email είναι πελάτης (σε άλλο email δεν φεύγει κωδικός).
+    $('main').innerHTML = '<div class="card login"><h3>' + T('Κωδικός', 'Code') + '</h3><p class="muted">' + T('Αν το <b>', 'If <b>') + esc(em) + '</b>' +
+      T(' είναι το email εγκρίσεων ενός πελάτη μας, σας στείλαμε κωδικό 6 ψηφίων. Γράψτε τον εδώ ή πατήστε τον σύνδεσμο του email. Ισχύει 15 λεπτά. Αν δεν ήρθε σε λίγα λεπτά, κοιτάξτε και στα ανεπιθύμητα.',
+        ' is the approval email of one of our clients, we have sent you a 6-digit code. Enter it here or tap the link in the email. It is valid for 15 minutes. If it has not arrived in a few minutes, check your spam folder too.') + '</p>' +
       '<div class="grid2"><input id="pin" class="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="••••••">' +
       '<button class="btn" id="go" style="margin-top:0">' + T('Σύνδεση', 'Sign in') + '</button></div>' +
       '<p style="margin:14px 0 0"><button class="link" id="back">' + T('Άλλο email ή νέος κωδικός', 'Another email or a new code') + '</button></p>' +
-      '<p id="lm" class="muted" style="margin-top:12px">' + esc(msg || '') + '</p></div>';
+      '<p id="lm" class="muted" style="margin-top:12px">' + esc(msg || '') + '</p></div>' +
+      '<div class="card"><b>' + T('Δεν είστε ακόμα πελάτης;', 'Not a client yet?') + '</b> ' +
+      T('Ξεκινήστε με μια δωρεάν εβδομάδα: 3 posts και 3 stories στη σελίδα σας, χωρίς κάρτα. <a href="../#contact">Πείτε μας για την επιχείρησή σας →</a>',
+        'Start with a free week: 3 posts and 3 stories on your page, no card. <a href="../#en">Tell us about your business →</a>') + '</div>';
     $('pin').focus();
     $('go').onclick = function () {
       var b = this; b.disabled = true;
