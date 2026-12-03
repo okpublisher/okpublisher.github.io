@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>okpublisher</title>
-<meta name="description" content="Ένα ΟΚ τον μήνα. Φτιάχνουμε και δημοσιεύουμε posts, reels και stories στο Instagram και στο Facebook της επιχείρησής σας, με μία έγκριση τον μήνα. Από €150 + ΦΠΑ, με δωρεάν εβδομάδα. One monthly OK: we create and publish your Instagram and Facebook.">
+<title>okpublisher · Αυτόματη δημιουργία και προγραμματισμός δημοσιεύσεων</title>
+<meta name="description" content="Αυτόματη δημιουργία και προγραμματισμός δημοσιεύσεων: posts, carousels, reels και stories στο Instagram και στο Facebook. Εσείς μόνο ανεβάζετε τα αρχεία σας στο Drive, ακόμα και χύμα, και λέτε ένα ΟΚ τον μήνα. Από €150 + ΦΠΑ, με δωρεάν εβδομάδα. Automatic creation and scheduling of your posts.">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -206,6 +206,70 @@ textarea{min-height:110px;resize:vertical}
 .case .btn{margin-top:auto;justify-content:center;min-height:44px;font-size:15px}
 @media(max-width:900px){.cs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px;margin-right:calc(-1*max(5vw,16px))}
   .case{flex:0 0 min(84%,360px);scroll-snap-align:start}}
+/* έμφαση (3/12): αυτόματη ΔΗΜΙΟΥΡΓΙΑ + ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ, ο πελάτης μόνο ανεβάζει (ακόμα και χύμα) */
+.eyebrow{display:inline-block;background:var(--y);color:var(--ink);font:800 clamp(13px,3.5vw,16px)/1.3 Manrope,sans-serif;letter-spacing:.02em;padding:8px 14px;border-radius:12px;margin-bottom:16px}
+.fmts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.fmts li{border:2px solid #ffffff99;border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
+.easy{background:var(--y)}
+.easy h2 mark{background:var(--ink);color:var(--y);padding:0 .16em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ee{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1.2fr);gap:14px;margin-top:28px;align-items:stretch}
+.ee .arr{align-self:center;justify-self:center;font:800 42px/1 "M PLUS Rounded 1c",sans-serif}
+.you,.we{border-radius:22px;padding:clamp(20px,3vw,30px)}
+.you{background:#fff}
+.we{background:var(--ink);color:#fff}
+.ee .lbl2{font:800 13px Manrope,sans-serif;letter-spacing:.08em;color:var(--v)}
+.we .lbl2{color:var(--y)}
+.you h3{font-size:clamp(24px,3.4vw,30px);margin-top:8px}
+.you h3 em{font-style:normal;background:var(--y);padding:0 .14em;border-radius:.14em}
+.you p{color:var(--mut);margin-top:10px}
+.pile{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pile span{font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--lav);border:1px solid var(--line);border-radius:7px;padding:5px 8px;transform:rotate(var(--r,0deg))}
+.you .only{margin-top:14px;font-weight:700;color:var(--ink)}
+.we ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:16px}
+.we li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 12px}
+.we li i{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font:800 18px "M PLUS Rounded 1c",sans-serif;font-style:normal}
+.we li b{font:800 clamp(20px,6.2vw,30px)/1.1 "M PLUS Rounded 1c",sans-serif;color:var(--y)}
+@media(max-width:380px){.we li{grid-template-columns:34px minmax(0,1fr);column-gap:10px}.we li i{width:34px;height:34px;font-size:16px}}
+.we li>span{color:#D9D4F2;font-size:15px}
+.easy .more{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn.k{background:var(--ink);color:#fff}
+@media(max-width:820px){.ee{grid-template-columns:1fr}.ee .arr{transform:rotate(90deg);font-size:36px}}
+/* παραδείγματα «από αυτό → αυτό» */
+.ex .lede{color:var(--mut);margin-top:12px;max-width:62ch}
+.exg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px;align-items:start}
+@media(max-width:900px){.exg{grid-template-columns:1fr}}
+.x{background:var(--lav);border-radius:24px;padding:clamp(16px,2.4vw,24px);display:flex;flex-direction:column;gap:12px}
+.x .fmt{align-self:flex-start;background:var(--v);color:#fff;font:800 14px Manrope,sans-serif;letter-spacing:.08em;padding:5px 14px;border-radius:999px}
+.x h3{font-size:clamp(19px,2.4vw,22px)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.1fr);gap:6px;align-items:center}
+.ab .to{font:800 28px/1 "M PLUS Rounded 1c",sans-serif;color:var(--v);text-align:center}
+.ab figure{margin:0}
+.ab figcaption{font:800 12px/1.3 Manrope,sans-serif;letter-spacing:.05em;color:var(--v);margin-top:8px}
+.ab figcaption small{display:block;font-weight:600;letter-spacing:0;color:var(--mut)}
+.raw{display:grid;gap:6px}
+.raw.g2{grid-template-columns:1fr 1fr}
+.raw.stack{max-width:210px}
+.raw .f{position:relative;border-radius:10px;overflow:hidden;background:#d9d4ea}
+.raw .f img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.raw.wide .f img{aspect-ratio:4/3}
+.raw .f span{position:absolute;left:4px;bottom:4px;max-width:calc(100% - 8px);font:600 10px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;background:#14162ecc;border-radius:5px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.raw .f .dur{left:auto;right:4px;top:4px;bottom:auto}
+.out{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px #14162e33;background:var(--ink);max-width:260px}
+.out img,.out video{width:100%;height:auto;display:block}
+.out .tag2{position:absolute;left:8px;top:8px;z-index:2;font:800 11px Manrope,sans-serif;background:#fff;color:var(--ink);border-radius:999px;padding:3px 8px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:0 0 100%;width:100%;height:auto;scroll-snap-align:start;aspect-ratio:4/5;object-fit:cover}
+.out .cnt{position:absolute;right:8px;top:8px;z-index:2;font:800 11px Manrope,sans-serif;background:#14162ecc;color:#fff;border-radius:999px;padding:3px 8px}
+.out .nx{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:28px;height:28px;opacity:.85;min-height:0;border-radius:50%;border:0;background:#ffffffe6;color:var(--ink);font:800 18px/1 Manrope,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.out .nx.p{left:6px}.out .nx.n{right:6px}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:8px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#C4B5FD}
+.dots i.on{background:var(--v)}
+.out .snd{position:absolute;left:8px;bottom:8px;z-index:2;min-height:0;border:0;border-radius:999px;padding:6px 10px;font:800 12px Manrope,sans-serif;background:#fff;color:var(--ink);cursor:pointer}
+.out.sto::before{content:"";position:absolute;left:8px;right:8px;top:6px;height:3px;border-radius:2px;background:linear-gradient(90deg,#fff 55%,#ffffff66 55%);z-index:2}
+.ex .after{margin-top:20px;color:var(--mut);font-size:14px}
+.ex .more{margin-top:22px}
 footer{background:var(--ink);color:#C9C3E6;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 footer a{color:#fff}
@@ -215,9 +279,10 @@ footer a{color:#fff}
 <nav><div class="in">
   <a class="logo" href="#top" aria-label="okpublisher"><img src="img/mark.png" alt=""><img src="img/word.png" alt="okpublisher"></a>
   <div class="links">
-    <a href="#how"><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></a>
+    <a href="#easy"><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></a>
+    <a href="#examples"><span class="el">Παραδείγματα</span><span class="en">Examples</span></a>
     <a href="#gain"><span class="el">Τι κερδίζετε</span><span class="en">What you gain</span></a>
-    <a href="#cases"><span class="el">Παραδείγματα</span><span class="en">Examples</span></a>
+    <a href="#cases"><span class="el">Σελίδες</span><span class="en">Pages</span></a>
     <a href="#compare"><span class="el">Σύγκριση</span><span class="en">Compare</span></a>
     <a href="#plans"><span class="el">Πακέτα</span><span class="en">Plans</span></a>
     <a href="#faq"><span class="el">Ερωτήσεις</span><span class="en">FAQ</span></a>
@@ -227,10 +292,14 @@ footer a{color:#fff}
 
 <header class="band hero" id="top"><div class="in">
   <div class="top">
-    <h1><span class="el">Ένα ΟΚ τον μήνα. Τα υπόλοιπα τα κάνουμε εμείς.</span><span class="en">One monthly OK. We do the rest.</span></h1>
     <div>
-      <p class="lead"><span class="el">Ανεβάζετε φωτογραφίες και βίντεο από το κινητό. Εμείς φτιάχνουμε posts, reels και stories, σας στέλνουμε όλο τον μήνα σε ένα email για έγκριση και τα δημοσιεύουμε στο Instagram και στο Facebook, τις ώρες που σας βλέπει το κοινό σας.</span><span class="en">You upload photos and videos from your phone. We create posts, reels and stories, send you the whole month in one email for approval, and publish on Instagram and Facebook at the hours your audience is online.</span></p>
-      <div class="cta"><a class="btn y" href="#contact"><span class="el">Δοκιμάστε μια εβδομάδα δωρεάν</span><span class="en">Try a week free</span></a><a class="btn o" href="#how"><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></a></div>
+      <p class="eyebrow"><span class="el">ΑΥΤΟΜΑΤΗ ΔΗΜΙΟΥΡΓΙΑ + ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ ΔΗΜΟΣΙΕΥΣΕΩΝ</span><span class="en">AUTOMATIC CREATION + SCHEDULING OF YOUR POSTS</span></p>
+      <h1><span class="el">Ένα ΟΚ τον μήνα. Τα υπόλοιπα τα κάνουμε εμείς.</span><span class="en">One monthly OK. We do the rest.</span></h1>
+    </div>
+    <div>
+      <p class="lead"><span class="el">Ανεβάζετε φωτογραφίες και βίντεο στο Drive σας, <b>ακόμα και χύμα</b>. Εμείς δημιουργούμε posts, carousels, reels και stories, τα προγραμματίζουμε και τα δημοσιεύουμε στο Instagram και στο Facebook, τις ώρες που σας βλέπει το κοινό σας.</span><span class="en">You upload photos and videos to your Drive, <b>even unsorted</b>. We create posts, carousels, reels and stories, schedule them and publish them on Instagram and Facebook, at the hours your audience is online.</span></p>
+      <ul class="fmts" aria-label="Post, carousel, reel, story"><li>Post</li><li>Carousel</li><li>Reel</li><li>Story</li></ul>
+      <div class="cta"><a class="btn y" href="#contact"><span class="el">Δοκιμάστε μια εβδομάδα δωρεάν</span><span class="en">Try a week free</span></a><a class="btn o" href="#examples"><span class="el">Δείτε παραδείγματα</span><span class="en">See examples</span></a></div>
       <p class="assure"><span class="el">Από €150 + ΦΠΑ τον μήνα · δωρεάν εβδομάδα χωρίς κάρτα · χωρίς δέσμευση</span><span class="en">From €150 + VAT a month · free week, no card · no commitment</span></p>
     </div>
   </div>
@@ -246,6 +315,79 @@ footer a{color:#fff}
   </div>
 </div></header>
 
+<section class="band easy" id="easy"><div class="in">
+  <p class="kick" style="color:var(--ink)"><span class="el">Τόσο απλό</span><span class="en">That simple</span></p>
+  <h2><span class="el">Εσείς ανεβάζετε. Εμείς <mark>δημιουργούμε</mark> και <mark>προγραμματίζουμε</mark>.</span><span class="en">You upload. We <mark>create</mark> and <mark>schedule</mark>.</span></h2>
+  <div class="ee">
+    <div class="you">
+      <p class="lbl2"><span class="el">ΕΣΕΙΣ</span><span class="en">YOU</span></p>
+      <h3><span class="el">Ανεβάζετε τα αρχεία σας στο Drive σας. <em>Ακόμα και χύμα.</em></span><span class="en">Upload your files to your Drive. <em>Even unsorted.</em></span></h3>
+      <div class="pile" aria-hidden="true"><span style="--r:-2deg">IMG_4821.JPG</span><span style="--r:1.5deg">VID_20261128.MOV</span><span style="--r:-1deg">WhatsApp Image.jpeg</span><span style="--r:2deg">IMG_4822.JPG</span><span style="--r:-1.5deg">IMG_4822 (1).JPG</span><span style="--r:1deg">VID_0007.MP4</span></div>
+      <p><span class="el">Φωτογραφίες και βίντεο όπως βγήκαν από το κινητό: χωρίς να τα διαλέξετε, χωρίς να τα μετονομάσετε, χωρίς κείμενα. Τα διπλά τα βρίσκουμε εμείς.</span><span class="en">Photos and videos straight from your phone: no picking, no renaming, no captions to write. We spot the duplicates.</span></p>
+      <p class="only"><span class="el">Αυτή είναι όλη η δουλειά σας. Και ένα «ΟΚ» τον μήνα, σε ένα email.</span><span class="en">That is all your work. Plus one “OK” a month, in one email.</span></p>
+    </div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="we">
+      <p class="lbl2"><span class="el">ΕΜΕΙΣ, ΑΥΤΟΜΑΤΑ</span><span class="en">US, AUTOMATICALLY</span></p>
+      <ol>
+        <li><i>1</i><b><span class="el">ΔΗΜΙΟΥΡΓΙΑ</span><span class="en">CREATION</span></b><span><span class="el">Post, carousel, reel και story με τα χρώματά σας, μαζί με τις λεζάντες.</span><span class="en">Posts, carousels, reels and stories in your colours, captions included.</span></span></li>
+        <li><i>2</i><b><span class="el">ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ</span><span class="en">SCHEDULING</span></b><span><span class="el">Όλος ο μήνας, στις μέρες και τις ώρες που σας βλέπει το κοινό σας.</span><span class="en">The whole month, on the days and hours your audience is online.</span></span></li>
+        <li><i>3</i><b><span class="el">ΔΗΜΟΣΙΕΥΣΗ</span><span class="en">PUBLISHING</span></b><span><span class="el">Βγαίνουν μόνα τους στο Instagram και στο Facebook.</span><span class="en">They go out on their own on Instagram and Facebook.</span></span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="more"><a class="btn k" href="#examples"><span class="el">Δείτε παραδείγματα ↓</span><span class="en">See examples ↓</span></a></div>
+</div></section>
+
+<section class="band ex" id="examples"><div class="in">
+  <p class="kick"><span class="el">Παραδείγματα</span><span class="en">Examples</span></p>
+  <h2><span class="el">Από αυτό που ανεβάζετε, αυτό που δημοσιεύεται.</span><span class="en">From what you upload to what gets published.</span></h2>
+  <p class="lede"><span class="el">Αριστερά τα αρχεία όπως τα ανεβάζει η επιχείρηση. Δεξιά τι βγήκε στο Instagram και στο Facebook, χωρίς να κάνει τίποτα άλλο.</span><span class="en">On the left, the files as the business uploads them. On the right, what went out on Instagram and Facebook, with nothing else to do.</span></p>
+  <div class="exg">
+    <article class="x">
+      <span class="fmt">POST</span>
+      <h3><span class="el">1 φωτογραφία → post με τίτλο, λεζάντα και λογότυπο</span><span class="en">1 photo → a post with title, caption and logo</span></h3>
+      <div class="ab">
+        <figure><div class="raw wide"><div class="f"><img src="img/ex/post-raw.jpg" alt="" loading="lazy" width="520" height="385"><span>IMG_4821.JPG</span></div></div><figcaption><span class="el">ΑΝΕΒΑΖΕΤΕ</span><span class="en">YOU UPLOAD</span></figcaption></figure>
+        <div class="to" aria-hidden="true">→</div>
+        <figure><div class="out"><img src="img/ex/post.jpg" alt="Post των Amaze DJs: «Ο μήνας των προτάσεων γάμου»" loading="lazy" width="540" height="675"></div><figcaption><span class="el">ΔΗΜΟΣΙΕΥΟΥΜΕ</span><span class="en">WE PUBLISH</span><small>Amaze DJs · 1/12</small></figcaption></figure>
+      </div>
+    </article>
+    <article class="x">
+      <span class="fmt">CAROUSEL</span>
+      <h3><span class="el">Φωτογραφίες από ένα event → carousel 7 καρτών</span><span class="en">Photos from one event → a 7-card carousel</span></h3>
+      <div class="ab">
+        <figure><div class="raw g2"><div class="f"><img src="img/ex/car-raw-1.jpg" alt="" loading="lazy" width="240" height="240"><span>IMG_5120.JPG</span></div><div class="f"><img src="img/ex/car-raw-2.jpg" alt="" loading="lazy" width="240" height="240"><span>IMG_5133.JPG</span></div><div class="f"><img src="img/ex/car-raw-3.jpg" alt="" loading="lazy" width="240" height="240"><span>IMG_5141.JPG</span></div><div class="f"><img src="img/ex/car-raw-4.jpg" alt="" loading="lazy" width="240" height="240"><span>IMG_5102.JPG</span></div></div><figcaption><span class="el">ΑΝΕΒΑΖΕΤΕ</span><span class="en">YOU UPLOAD</span></figcaption></figure>
+        <div class="to" aria-hidden="true">→</div>
+        <figure><div class="out"><span class="cnt">1 / 7</span><button class="nx p" type="button" aria-label="Προηγούμενη / Previous">‹</button><button class="nx n" type="button" aria-label="Επόμενη / Next">›</button>
+          <div class="car" tabindex="0" aria-label="Carousel της NDT Event Production: «Ένα street party από μέσα»"><img src="img/ex/car-1.jpg" alt="Εξώφυλλο: Ένα street party από μέσα" loading="lazy" width="540" height="675"><img src="img/ex/car-2.jpg" alt="01 Ήχος" loading="lazy" width="540" height="675"><img src="img/ex/car-3.jpg" alt="02 Φως" loading="lazy" width="540" height="675"><img src="img/ex/car-4.jpg" alt="03 DJ setup" loading="lazy" width="540" height="675"><img src="img/ex/car-5.jpg" alt="04 Στήσιμο από νωρίς" loading="lazy" width="540" height="675"><img src="img/ex/car-6.jpg" alt="05 Το αποτέλεσμα" loading="lazy" width="540" height="675"><img src="img/ex/car-7.jpg" alt="Κάλεσμα: Σχεδιάζεις υπαίθριο event;" loading="lazy" width="540" height="675"></div></div>
+          <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <figcaption><span class="el">ΔΗΜΟΣΙΕΥΟΥΜΕ · σύρετε →</span><span class="en">WE PUBLISH · swipe →</span><small>NDT Event Production · 3/12</small></figcaption></figure>
+      </div>
+    </article>
+    <article class="x">
+      <span class="fmt">REEL</span>
+      <h3><span class="el">Βίντεο από το κινητό → reel με κείμενα και μουσική</span><span class="en">Phone videos → a reel with text and music</span></h3>
+      <div class="ab">
+        <figure><div class="raw wide stack"><div class="f"><img src="img/ex/reel-raw-1.jpg" alt="" loading="lazy" width="240" height="240"><span>VID_20261128.MOV</span><span class="dur">0:14</span></div><div class="f"><img src="img/ex/reel-raw-2.jpg" alt="" loading="lazy" width="240" height="240"><span>VID_20261128_2.MOV</span><span class="dur">0:09</span></div><div class="f"><img src="img/ex/reel-raw-3.jpg" alt="" loading="lazy" width="240" height="240"><span>VID_0007.MP4</span><span class="dur">0:22</span></div></div><figcaption><span class="el">ΑΝΕΒΑΖΕΤΕ</span><span class="en">YOU UPLOAD</span></figcaption></figure>
+        <div class="to" aria-hidden="true">→</div>
+        <figure><div class="out"><span class="tag2">Reel</span><video id="reel-v" src="img/ex/reel.mp4" poster="img/ex/reel-cover.jpg" muted loop playsinline preload="none" width="432" height="768" aria-label="Reel της NDT Event Production: από το στήσιμο στο showtime"></video><button class="snd" id="reel-s" type="button" aria-pressed="false"><span class="el">♪ Ήχος</span><span class="en">♪ Sound</span></button></div><figcaption><span class="el">ΔΗΜΟΣΙΕΥΟΥΜΕ</span><span class="en">WE PUBLISH</span><small>NDT Event Production · 1/12</small></figcaption></figure>
+      </div>
+    </article>
+    <article class="x">
+      <span class="fmt">STORY</span>
+      <h3><span class="el">1 φωτογραφία → story της ημέρας</span><span class="en">1 photo → the day’s story</span></h3>
+      <div class="ab">
+        <figure><div class="raw"><div class="f"><img src="img/ex/story-raw.jpg" alt="" loading="lazy" width="480" height="480"><span>IMG_5098.JPG</span></div></div><figcaption><span class="el">ΑΝΕΒΑΖΕΤΕ</span><span class="en">YOU UPLOAD</span></figcaption></figure>
+        <div class="to" aria-hidden="true">→</div>
+        <figure><div class="out sto"><img src="img/ex/story.jpg" alt="Story της NDT Event Production: «Η στιγμή που ανεβαίνει ο ρυθμός»" loading="lazy" width="540" height="960"></div><figcaption><span class="el">ΔΗΜΟΣΙΕΥΟΥΜΕ</span><span class="en">WE PUBLISH</span><small>NDT Event Production · 2/12</small></figcaption></figure>
+      </div>
+    </article>
+  </div>
+  <p class="after"><span class="el">Αληθινές δημοσιεύσεις της NDT Event Production και των Amaze DJs, φτιαγμένες αυτόματα από το υλικό τους. Τα ονόματα των αρχείων είναι ενδεικτικά.</span><span class="en">Real posts by NDT Event Production and Amaze DJs, created automatically from their material. File names are illustrative.</span></p>
+  <div class="more"><a class="btn v" href="#contact"><span class="el">Δοκιμάστε μια εβδομάδα δωρεάν</span><span class="en">Try a week free</span></a></div>
+</div></section>
+
 <section class="band" id="how"><div class="in">
   <p class="kick"><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></p>
   <h2><span class="el">Εσείς στέλνετε υλικό και λέτε ένα ΟΚ. Τίποτα άλλο.</span><span class="en">You send material and say OK. Nothing else.</span></h2>
@@ -253,17 +395,17 @@ footer a{color:#fff}
     <div class="step">
       <svg viewBox="0 0 300 150" aria-hidden="true"><rect x="105" y="8" width="90" height="140" rx="16" fill="#14162E"/><rect x="113" y="22" width="74" height="112" rx="8" fill="#fff"/><g fill="#7C3AED"><rect x="120" y="30" width="28" height="28" rx="5"/><rect x="152" y="30" width="28" height="28" rx="5" fill="#FFD23F"/><rect x="120" y="62" width="28" height="28" rx="5" fill="#C4B5FD"/><rect x="152" y="62" width="28" height="28" rx="5"/></g><path d="M215 96 h50 a8 8 0 0 1 8 8 v34 a8 8 0 0 1-8 8 h-62 a8 8 0 0 1-8-8 v-42 a8 8 0 0 1 8-8 h12 l8 8 z" fill="#5B21D6"/><path d="M234 132 v-20 m-9 9 l9-9 9 9" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M188 110 C200 110 200 120 212 120" stroke="#14162E" stroke-width="3" fill="none" stroke-dasharray="4 5"/></svg>
       <h3><span class="el">Ανεβάζετε</span><span class="en">Upload</span></h3>
-      <p><span class="el">Φωτογραφίες και βίντεο σε έναν φάκελο Google Drive, από το κινητό. Όσο είναι, όπως είναι. Έτοιμα reels σας μπαίνουν όπως είναι.</span><span class="en">Photos and videos into a Google Drive folder, straight from your phone. As they are. Finished reels of yours go out untouched.</span></p>
+      <p><span class="el">Φωτογραφίες και βίντεο στον φάκελό σας στο Google Drive, από το κινητό. <b>Χύμα, όπως είναι</b>: χωρίς διάλεγμα, χωρίς ονόματα, χωρίς κείμενα. Έτοιμα reels σας μπαίνουν όπως είναι.</span><span class="en">Photos and videos into your Google Drive folder, straight from your phone. <b>Unsorted, as they are</b>: no picking, no renaming, no captions. Finished reels of yours go out untouched.</span></p>
     </div>
     <div class="step">
       <svg viewBox="0 0 300 150" aria-hidden="true"><rect x="40" y="18" width="220" height="118" rx="14" fill="#fff" stroke="#14162E" stroke-width="3"/><path d="M42 24 L150 88 L258 24" stroke="#14162E" stroke-width="3" fill="none"/><rect x="70" y="96" width="56" height="28" rx="6" fill="#E5484D"/><text x="98" y="115" font-family="Manrope, sans-serif" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">PDF</text><circle cx="214" cy="104" r="30" fill="#FFD23F" stroke="#14162E" stroke-width="3"/><text x="214" y="112" font-family="M PLUS Rounded 1c, sans-serif" font-weight="800" font-size="22" fill="#14162E" text-anchor="middle">OK</text></svg>
-      <h3><span class="el">Εγκρίνετε</span><span class="en">Approve</span></h3>
-      <p><span class="el">Μία φορά τον μήνα σάς έρχεται ένα email με όλο το πρόγραμμα. Απαντάτε «ΟΚ», ή γράφετε π.χ. «#7: άλλη φωτογραφία» και σας στέλνουμε νέα έκδοση.</span><span class="en">Once a month you get one email with the whole schedule. Reply "OK", or write e.g. "#7: different photo" and we send a new version.</span></p>
+      <h3><span class="el">Δημιουργούμε · εγκρίνετε</span><span class="en">We create · you approve</span></h3>
+      <p><span class="el">Από τα αρχεία σας φτιάχνουμε αυτόματα posts, carousels, reels και stories με λεζάντες. Μία φορά τον μήνα σάς έρχεται ένα email με όλο το πρόγραμμα: απαντάτε «ΟΚ», ή γράφετε π.χ. «#7: άλλη φωτογραφία» και σας στέλνουμε νέα έκδοση.</span><span class="en">From your files we automatically create posts, carousels, reels and stories with captions. Once a month you get one email with the whole schedule: reply "OK", or write e.g. "#7: different photo" and we send a new version.</span></p>
     </div>
     <div class="step">
       <svg viewBox="0 0 300 150" aria-hidden="true"><g fill="#E4DDF5"><rect x="30" y="100" width="22" height="40" rx="5"/><rect x="58" y="86" width="22" height="54" rx="5"/><rect x="86" y="70" width="22" height="70" rx="5"/><rect x="142" y="78" width="22" height="62" rx="5"/><rect x="170" y="92" width="22" height="48" rx="5"/><rect x="198" y="104" width="22" height="36" rx="5"/><rect x="226" y="112" width="22" height="28" rx="5"/></g><rect x="114" y="34" width="22" height="106" rx="5" fill="#5B21D6"/><circle cx="125" cy="20" r="14" fill="#FFD23F" stroke="#14162E" stroke-width="3"/><path d="M125 12 v8 l6 4" stroke="#14162E" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="22" y1="141" x2="262" y2="141" stroke="#14162E" stroke-width="3"/></svg>
-      <h3><span class="el">Δημοσιεύουμε</span><span class="en">We publish</span></h3>
-      <p><span class="el">Όλα βγαίνουν μόνα τους, στην ώρα που είναι online οι ακόλουθοί σας. Κάθε διόρθωσή σας γίνεται κανόνας για τους επόμενους μήνες.</span><span class="en">Everything goes out on its own, when your followers are online. Every correction you make becomes a rule for the months ahead.</span></p>
+      <h3><span class="el">Προγραμματίζουμε · δημοσιεύουμε</span><span class="en">We schedule · we publish</span></h3>
+      <p><span class="el">Όλα μπαίνουν σε πρόγραμμα και βγαίνουν μόνα τους, στην ώρα που είναι online οι ακόλουθοί σας. Κάθε διόρθωσή σας γίνεται κανόνας για τους επόμενους μήνες.</span><span class="en">Everything is scheduled and goes out on its own, when your followers are online. Every correction you make becomes a rule for the months ahead.</span></p>
     </div>
   </div>
 </div></section>
@@ -357,7 +499,7 @@ footer a{color:#fff}
   <div class="cg">
     <div class="c"><h3><span class="el">Μόνοι σας, με εργαλείο ή εφαρμογή AI</span><span class="en">On your own, with a tool or an AI app</span></h3><ul><li><span class="el">Η εφαρμογή βοηθά ή φτιάχνει μόνη της· εσείς διαλέγετε, εγκρίνετε και διορθώνετε.</span><span class="en">The app helps, or creates on its own; you choose, approve and correct.</span></li><li><span class="el">Χαμηλή μηνιαία συνδρομή.</span><span class="en">A low monthly subscription.</span></li><li><span class="el">Θέλει τον δικό σας χρόνο και έγκριση κάθε εβδομάδα.</span><span class="en">It takes your own time, and your approval, every week.</span></li></ul><p class="fit"><b><span class="el">Ταιριάζει αν</span><span class="en">A good fit if</span></b><span class="el">σας αρέσει να το κάνετε εσείς και έχετε τον χρόνο.</span><span class="en">you enjoy doing it yourself and have the time.</span></p></div>
     <div class="c"><h3><span class="el">Freelancer ή γραφείο</span><span class="en">Freelancer or agency</span></h3><ul><li><span class="el">Άνθρωποι με εμπειρία δουλεύουν για εσάς.</span><span class="en">Experienced people work for you.</span></li><li><span class="el">Συχνά μαζί με στρατηγική, διαφημίσεις και απαντήσεις σε μηνύματα.</span><span class="en">Often with strategy, ads and replies to messages included.</span></li><li><span class="el">Κόστος ανάλογο με όσα περιλαμβάνει.</span><span class="en">Priced in line with everything included.</span></li></ul><p class="fit"><b><span class="el">Ταιριάζει αν</span><span class="en">A good fit if</span></b><span class="el">θέλετε ολοκληρωμένο marketing ή διαφημίσεις.</span><span class="en">you want full marketing or ad campaigns.</span></p></div>
-    <div class="c ok"><span class="tag">okpublisher</span><h3><span class="el">Έτοιμο πρόγραμμα, ένα ΟΚ τον μήνα</span><span class="en">A ready schedule, one OK a month</span></h3><ul><li><span class="el">Εμείς φτιάχνουμε posts, reels και stories από τις δικές σας φωτογραφίες και βίντεο, και τα δημοσιεύουμε.</span><span class="en">We turn your own photos and videos into posts, reels and stories, and publish them.</span></li><li><span class="el">Σταθερή τιμή, από €150 + ΦΠΑ τον μήνα.</span><span class="en">A fixed price, from €150 + VAT a month.</span></li><li><span class="el">Από εσάς: υλικό όποτε σας βολεύει και ένα ΟΚ τον μήνα. Όχι κάθε εβδομάδα.</span><span class="en">From you: material whenever it suits you, and one OK a month. Not every week.</span></li></ul><p class="fit"><b><span class="el">Ταιριάζει αν</span><span class="en">A good fit if</span></b><span class="el">θέλετε σελίδα ζωντανή και συνεπή, χωρίς να ασχολείστε.</span><span class="en">you want a live, consistent page without spending your time on it.</span></p></div>
+    <div class="c ok"><span class="tag">okpublisher</span><h3><span class="el">Έτοιμο πρόγραμμα, ένα ΟΚ τον μήνα</span><span class="en">A ready schedule, one OK a month</span></h3><ul><li><span class="el"><b>Αυτόματη δημιουργία και προγραμματισμός:</b> posts, carousels, reels και stories από τις δικές σας φωτογραφίες και βίντεο, ακόμα και χύμα, που δημοσιεύονται μόνα τους.</span><span class="en"><b>Automatic creation and scheduling:</b> posts, carousels, reels and stories from your own photos and videos, even unsorted, published on their own.</span></li><li><span class="el">Σταθερή τιμή, από €150 + ΦΠΑ τον μήνα.</span><span class="en">A fixed price, from €150 + VAT a month.</span></li><li><span class="el">Από εσάς: μόνο τα αρχεία σας στο Drive, όποτε σας βολεύει, και ένα ΟΚ τον μήνα. Όχι κάθε εβδομάδα.</span><span class="en">From you: just your files in Drive, whenever it suits you, and one OK a month. Not every week.</span></li></ul><p class="fit"><b><span class="el">Ταιριάζει αν</span><span class="en">A good fit if</span></b><span class="el">θέλετε σελίδα ζωντανή και συνεπή, χωρίς να ασχολείστε.</span><span class="en">you want a live, consistent page without spending your time on it.</span></p></div>
   </div>
   <p class="after"><span class="el">Αν τρέχετε ή θελήσετε διαφημίσεις, ο προγραμματισμός του okpublisher δεν τις επηρεάζει. Όποιος τις τρέχει μπορεί να χρησιμοποιεί τα posts που ανεβάζουμε για την προώθηση του brand σας.</span><span class="en">If you run or plan ads, okpublisher’s schedule does not affect them. Whoever runs them can use the posts we publish to promote your brand.</span></p>
 </div></section>
@@ -371,7 +513,7 @@ footer a{color:#fff}
     <div class="p mid"><h3><span class="el">Μεσαίο</span><span class="en">Standard</span></h3><div class="price">€250 <small><span class="el">+ ΦΠΑ / μήνα</span><span class="en">+ VAT / month</span></small></div><div class="rate"><div><b>4</b><span><span class="el">posts την εβδομάδα</span><span class="en">posts a week</span></span></div><div><b>4</b><span><span class="el">stories την εβδομάδα</span><span class="en">stories a week</span></span></div></div><p class="who"><span class="el">Σταθερή παρουσία κάθε δεύτερη μέρα.</span><span class="en">A steady presence every other day.</span> <span class="el">Περίπου 17 + 17 τον μήνα.</span><span class="en">About 17 + 17 a month.</span></p><a class="btn v" href="#contact" data-plan="Μεσαίο"><span class="el">Το θέλω</span><span class="en">I want this</span></a></div>
     <div class="p"><h3><span class="el">Καθημερινό</span><span class="en">Daily</span></h3><div class="price">€400 <small><span class="el">+ ΦΠΑ / μήνα</span><span class="en">+ VAT / month</span></small></div><div class="rate"><div><b>7</b><span><span class="el">posts την εβδομάδα</span><span class="en">posts a week</span></span></div><div><b>7</b><span><span class="el">stories την εβδομάδα</span><span class="en">stories a week</span></span></div></div><p class="who"><span class="el">Κάθε μέρα post και story. Θέλει υλικό κάθε μέρα.</span><span class="en">A post and a story every day. Needs material every day.</span> <span class="el">Περίπου 30 + 30 τον μήνα.</span><span class="en">About 30 + 30 a month.</span></p><a class="btn y" href="#contact" data-plan="Καθημερινό"><span class="el">Το θέλω</span><span class="en">I want this</span></a></div>
   </div>
-  <ul class="all"><li><span class="el">Ένα email έγκρισης τον μήνα</span><span class="en">One approval email a month</span></li><li><span class="el">Μηνιαία αναφορά σε ξεχωριστό email</span><span class="en">Monthly report in a separate email</span></li><li><span class="el">Αυτόματες ώρες ή οι δικές σας</span><span class="en">Automatic timing, or your own</span></li><li><span class="el">Posts, carousels, reels και stories σε Instagram και Facebook</span><span class="en">Posts, carousels, reels and stories on Instagram and Facebook</span></li><li><span class="el">Γραφικά με τα χρώματά σας</span><span class="en">Graphics in your colours</span></li><li><span class="el">Τα δικά σας έτοιμα reels, όπως είναι</span><span class="en">Your own finished reels, as they are</span></li><li><span class="el">Μουσική σε reels και stories, αν τη θέλετε</span><span class="en">Music on reels and stories, if you want it</span></li></ul>
+  <ul class="all"><li><b><span class="el">Αυτόματη δημιουργία και προγραμματισμός δημοσιεύσεων</span><span class="en">Automatic creation and scheduling of posts</span></b></li><li><b><span class="el">Από εσάς μόνο τα αρχεία σας στο Drive, ακόμα και χύμα</span><span class="en">From you, just your files in Drive, even unsorted</span></b></li><li><span class="el">Ένα email έγκρισης τον μήνα</span><span class="en">One approval email a month</span></li><li><span class="el">Μηνιαία αναφορά σε ξεχωριστό email</span><span class="en">Monthly report in a separate email</span></li><li><span class="el">Αυτόματες ώρες ή οι δικές σας</span><span class="en">Automatic timing, or your own</span></li><li><span class="el">Posts, carousels, reels και stories σε Instagram και Facebook</span><span class="en">Posts, carousels, reels and stories on Instagram and Facebook</span></li><li><span class="el">Γραφικά με τα χρώματά σας</span><span class="en">Graphics in your colours</span></li><li><span class="el">Τα δικά σας έτοιμα reels, όπως είναι</span><span class="en">Your own finished reels, as they are</span></li><li><span class="el">Μουσική σε reels και stories, αν τη θέλετε</span><span class="en">Music on reels and stories, if you want it</span></li></ul>
   <p class="fine"><span class="el">Reel ή carousel μετράει ως 1 post. Το πολύ 1 post και 1 story τη μέρα. Ο πρώτος μήνας είναι μήνας γνωριμίας, με περισσότερες διορθώσεις μέχρι να μάθουμε το ύφος σας. Δεχόμαστε έως 3 νέες επιχειρήσεις τον μήνα, για να έχει η καθεμία τον χρόνο που χρειάζεται.</span><span class="en">A reel or carousel counts as 1 post. At most 1 post and 1 story a day. The first month is a getting-to-know-you month, with more corrections until we learn your style. We take up to 3 new businesses a month, so each gets the time it needs.</span></p>
   <p class="excl"><span class="el">Δεν περιλαμβάνονται: διαφημίσεις, απαντήσεις σε μηνύματα και σχόλια, φωτογράφιση και γύρισμα βίντεο.</span><span class="en">Not included: ads, replies to messages and comments, photo and video shoots.</span></p>
   <p class="excl"><span class="el">Πληρωμή με κάρτα μέσω viva.com: τον 1ο μήνα με σύνδεσμο, μετά αυτόματη μηνιαία χρέωση. <a href="terms.html#a7">Όροι πληρωμής και επιστροφών</a></span><span class="en">Card payment via viva.com: the first month by link, then an automatic monthly charge. <a href="terms.html#a7">Payment and refund terms</a> (in Greek)</span></p>
@@ -381,6 +523,7 @@ footer a{color:#fff}
 <section class="band" id="faq"><div class="in faq">
   <div><p class="kick"><span class="el">Ερωτήσεις</span><span class="en">Questions</span></p><h2><span class="el">Ό,τι ρωτάνε συνήθως</span><span class="en">What people usually ask</span></h2></div>
   <div>
+    <details open><summary><span class="el">Τι ακριβώς κάνω εγώ;</span><span class="en">What exactly do I do?</span></summary><p><span class="el">Μόνο ανεβάζετε φωτογραφίες και βίντεο στον φάκελό σας στο Google Drive, όποτε σας βολεύει, ακόμα και χύμα: όπως βγήκαν από το κινητό, χωρίς να τα διαλέξετε, να τα μετονομάσετε ή να γράψετε κείμενα. Τη δημιουργία (posts, carousels, reels, stories και λεζάντες), τον προγραμματισμό και τη δημοσίευση τα κάνουμε εμείς, αυτόματα. Το μόνο άλλο είναι ένα «ΟΚ» τον μήνα, απαντώντας στο email με το πρόγραμμα.</span><span class="en">You just upload photos and videos to your Google Drive folder, whenever it suits you, even unsorted: straight from your phone, without picking, renaming or writing anything. Creation (posts, carousels, reels, stories and captions), scheduling and publishing are on us, automatically. The only other thing is one “OK” a month, replying to the schedule email.</span></p></details>
     <details><summary><span class="el">Τι χρειάζεστε από εμάς;</span><span class="en">What do you need from us?</span></summary><p><span class="el">Σελίδα Facebook και επαγγελματικό λογαριασμό Instagram συνδεδεμένο με αυτήν, πρόσβαση για δημοσίευση και έναν φάκελο Google Drive για το υλικό. Το σετάρισμα το κάνουμε μαζί, μία φορά.</span><span class="en">A Facebook Page and a professional Instagram account linked to it, publishing access and a Google Drive folder for your material. We do the setup together, once.</span></p></details>
     <details><summary><span class="el">Γιατί όχι ένα εργαλείο AI, μόνος μου;</span><span class="en">Why not use an AI tool myself?</span></summary><p><span class="el">Μπορείτε, και για πολλούς είναι καλή λύση. Οι εφαρμογές AI φτιάχνουν περιεχόμενο, αλλά συνήθως σας ζητούν να διαλέγετε, να εγκρίνετε και να διορθώνετε κάθε εβδομάδα. Με το okpublisher τη δουλειά την κάνουμε εμείς: δουλεύουμε τις δικές σας φωτογραφίες και βίντεο, φτιάχνουμε και stories, και εσείς εγκρίνετε μία φορά τον μήνα.</span><span class="en">You can, and for many it is a good option. AI apps create content, but they usually ask you to choose, approve and correct every week. With okpublisher we do the work: we use your own photos and videos, make stories too, and you approve once a month.</span></p></details>
     <details><summary><span class="el">Πώς λειτουργεί η δωρεάν εβδομάδα;</span><span class="en">How does the free week work?</span></summary><p><span class="el">Σετάρουμε μαζί σελίδα, φάκελο και ύφος. Από το υλικό σας ετοιμάζουμε 3 posts και 3 stories, τα εγκρίνετε με ένα «ΟΚ» και δημοσιεύονται μέσα σε μια εβδομάδα. Από την 5η μέρα σάς ρωτάμε αν συνεχίζουμε: αν ναι, διαλέγετε πακέτο, πληρώνετε με κάρτα και ξεκινάμε αμέσως· αν όχι, δεν χρωστάτε τίποτα. Μία δωρεάν εβδομάδα ανά επιχείρηση.</span><span class="en">We set up your page, folder and style together. From your material we prepare 3 posts and 3 stories, you approve them with one “OK”, and they are published within a week. From day 5 we ask whether to continue: if yes, you choose a plan, pay by card and we start right away; if not, you owe nothing. One free week per business.</span></p></details>
@@ -510,6 +653,24 @@ f.addEventListener('submit', async ev => {
   } catch (e) { msg.textContent = en ? 'Could not send: please email okpublisher.gr@gmail.com.' : 'Δεν στάλθηκε: γράψτε μας στο okpublisher.gr@gmail.com.'; }
   finally { btn.disabled = false; }
 });
+// Παραδείγματα: carousel με τελείες/μετρητή/βέλη· το reel φορτώνει και παίζει (χωρίς ήχο) μόνο όταν φαίνεται.
+document.querySelectorAll('.car').forEach(c => {
+  const box = c.closest('figure'), dots = box.querySelectorAll('.dots i'), cnt = box.querySelector('.cnt');
+  const cur = () => Math.round(c.scrollLeft / c.clientWidth);
+  const upd = () => { const k = cur(); dots.forEach((d, j) => d.classList.toggle('on', j === k)); cnt.textContent = (k + 1) + ' / ' + dots.length; };
+  c.addEventListener('scroll', upd, { passive: true });
+  box.querySelector('.nx.p').addEventListener('click', () => c.scrollTo({ left: Math.max(0, cur() - 1) * c.clientWidth, behavior: 'smooth' }));
+  box.querySelector('.nx.n').addEventListener('click', () => c.scrollTo({ left: ((cur() + 1) % dots.length) * c.clientWidth, behavior: 'smooth' }));
+});
+const rv = document.getElementById('reel-v'), rs = document.getElementById('reel-s');
+if (rv) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !still) {
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { rv.preload = 'auto'; rv.play().catch(() => {}); } else rv.pause(); }), { threshold: .5 }).observe(rv);
+  }
+  rv.addEventListener('click', () => { if (rv.paused) rv.play().catch(() => {}); else rv.pause(); });
+  rs.addEventListener('click', () => { rv.muted = !rv.muted; rs.setAttribute('aria-pressed', String(!rv.muted)); if (!rv.muted) rv.play().catch(() => {}); });
+}
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "df42af7866654accbb36265ed9574acd"}'></script><!-- End Cloudflare Web Analytics -->
