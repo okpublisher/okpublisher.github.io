@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Για agencies και freelancers · okpublisher</title>
-<meta name="description" content="Το okpublisher για agencies και freelancers: posts, reels και stories για τους πελάτες σας, χωρίς το όνομά μας, με ένα ΟΚ τον μήνα και μία χρέωση για όλους.">
+<meta name="description" content="Το okpublisher για agencies και freelancers: αυτόματη δημιουργία και προγραμματισμός δημοσιεύσεων (posts, carousels, reels, stories) για τους πελάτες σας, χωρίς το όνομά μας. Τα αρχεία ανεβαίνουν σε έναν φάκελο Drive, ακόμα και χύμα· εσείς λέτε ένα ΟΚ τον μήνα.">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -59,22 +59,100 @@ legend small{font-weight:500;color:var(--mut)}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #lang{font:700 14px Manrope,sans-serif;background:none;border:2px solid #fff;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
 .cta{display:inline-block;margin-top:18px;background:var(--y);color:var(--ink);font-weight:800;text-decoration:none;border-radius:999px;padding:12px 22px}
+/* έμφαση (3/12): αυτόματη ΔΗΜΙΟΥΡΓΙΑ + ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ, το υλικό ανεβαίνει χύμα, η agency λέει ένα ΟΚ */
+.eyebrow{display:inline-block;background:var(--y);color:var(--ink);font:800 clamp(13px,3.5vw,15px)/1.3 Manrope,sans-serif;letter-spacing:.02em;padding:8px 14px;border-radius:12px;margin:6px 0 14px}
+.fmts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.fmts li{border:2px solid #ffffff99;border-radius:999px;padding:3px 13px;font-weight:800;font-size:15px;color:#fff}
+.easy{background:var(--y);border-radius:24px;padding:clamp(18px,3vw,28px);margin-top:8px}
+.easy h2{margin:4px 0 0;font-size:clamp(24px,4vw,32px)}
+.easy h2 mark{background:var(--ink);color:var(--y);padding:0 .16em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ee{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.15fr);gap:12px;margin-top:18px}
+.ee .arr{align-self:center;justify-self:center;font:800 36px/1 "M PLUS Rounded 1c",sans-serif}
+.you,.we{border-radius:18px;padding:clamp(16px,2.6vw,22px)}
+.you{background:#fff}.we{background:var(--ink);color:#fff}
+.lbl2{font:800 12px Manrope,sans-serif;letter-spacing:.08em;color:var(--v);margin:0}
+.we .lbl2{color:var(--y)}
+.you h3{font-size:clamp(21px,3vw,25px);margin-top:6px}
+.you h3 em{font-style:normal;background:var(--y);padding:0 .14em;border-radius:.14em}
+.you p{margin:10px 0 0}
+.pile{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pile span{font:600 12px/1.2 ui-monospace,Menlo,monospace;background:var(--lav);border:1px solid var(--line);border-radius:7px;padding:4px 7px;transform:rotate(var(--r,0deg));color:var(--ink)}
+.you .only{font-weight:700;color:var(--ink)}
+.we ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}
+.we li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 10px;color:#D9D4F2}
+.we li i{grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font:800 16px "M PLUS Rounded 1c",sans-serif;font-style:normal}
+.we li b{font:800 clamp(19px,5.6vw,22px)/1.1 "M PLUS Rounded 1c",sans-serif;color:var(--y)}
+.we li>span{font-size:15px}
+@media(max-width:700px){.ee{grid-template-columns:1fr}.ee .arr{transform:rotate(90deg);font-size:30px}}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:600px){.mini{grid-template-columns:1fr}}
+.mx{background:var(--lav);border-radius:18px;padding:14px 16px;color:var(--ink)}
+.mx .fmt{display:inline-block;background:var(--v);color:#fff;font:800 12px Manrope,sans-serif;letter-spacing:.08em;padding:3px 11px;border-radius:999px}
+.mx p{margin:6px 0 10px;font-weight:700;color:var(--ink);font-size:15px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:6px;align-items:center}
+.pr .to{font:800 22px/1 "M PLUS Rounded 1c",sans-serif;color:var(--v);text-align:center}
+.pr figure{margin:0;position:relative}
+.pr img{width:100%;height:auto;display:block;border-radius:10px}
+.pr .raw img{aspect-ratio:1;object-fit:cover}
+.pr .out img{box-shadow:0 6px 16px #14162e33;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.pr .out.tall img{aspect-ratio:9/16}
+.pr figcaption{font:800 11px Manrope,sans-serif;letter-spacing:.05em;color:var(--v);margin-top:5px}
+.pr .b{position:absolute;right:5px;top:5px;font:800 10px Manrope,sans-serif;background:#14162ecc;color:#fff;border-radius:999px;padding:2px 7px}
+.pr .fn{position:absolute;left:4px;bottom:22px;font:600 10px/1.3 ui-monospace,Menlo,monospace;color:#fff;background:#14162ecc;border-radius:5px;padding:1px 5px;max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
 <header><a href="./" id="home">← okpublisher</a><button type="button" id="lang" aria-label="Language"><span class="el">English</span><span class="en">Ελληνικά</span></button></header>
 <div class="hero"><div class="in">
+  <p class="eyebrow"><span class="el">ΑΥΤΟΜΑΤΗ ΔΗΜΙΟΥΡΓΙΑ + ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ ΔΗΜΟΣΙΕΥΣΕΩΝ, ΧΩΡΙΣ ΤΟ ΟΝΟΜΑ ΜΑΣ</span><span class="en">AUTOMATIC CREATION + SCHEDULING OF POSTS, WITHOUT OUR NAME</span></p>
   <h1><span class="el">Για agencies και freelancers</span><span class="en">For agencies and freelancers</span></h1>
-  <p><span class="el">Αναλάβετε περισσότερους πελάτες στα social, χωρίς περισσότερη δουλειά. Εμείς φτιάχνουμε και δημοσιεύουμε. Εσείς κρατάτε τον πελάτη, τη στρατηγική και ένα ΟΚ τον μήνα.</span><span class="en">Take on more social media clients, without more work. We create and publish. You keep the client, the strategy and one OK a month.</span></p>
+  <p><span class="el">Αναλάβετε περισσότερους πελάτες στα social, χωρίς περισσότερη δουλειά. Τα αρχεία κάθε πελάτη ανεβαίνουν σε έναν φάκελο Drive, <b>ακόμα και χύμα</b>. Εμείς δημιουργούμε, προγραμματίζουμε και δημοσιεύουμε. Εσείς κρατάτε τον πελάτη, τη στρατηγική και ένα ΟΚ τον μήνα.</span><span class="en">Take on more social media clients, without more work. Each client’s files go into one Drive folder, <b>even unsorted</b>. We create, schedule and publish. You keep the client, the strategy and one OK a month.</span></p>
+  <ul class="fmts" aria-label="Post, carousel, reel, story"><li>Post</li><li>Carousel</li><li>Reel</li><li>Story</li></ul>
   <a class="cta" href="#form"><span class="el">Αίτηση συνεργασίας</span><span class="en">Apply to partner</span></a>
 </div></div>
 <main>
+<section class="easy" aria-labelledby="easy-h">
+  <p class="lbl2" style="color:var(--ink)"><span class="el">Τόσο απλό</span><span class="en">That simple</span></p>
+  <h2 id="easy-h"><span class="el">Το υλικό ανεβαίνει. Εμείς <mark>δημιουργούμε</mark> και <mark>προγραμματίζουμε</mark>.</span><span class="en">The files go up. We <mark>create</mark> and <mark>schedule</mark>.</span></h2>
+  <div class="ee">
+    <div class="you">
+      <p class="lbl2"><span class="el">ΕΣΕΙΣ Ή Ο ΠΕΛΑΤΗΣ ΣΑΣ</span><span class="en">YOU OR YOUR CLIENT</span></p>
+      <h3><span class="el">Ανεβάζετε τα αρχεία σε έναν φάκελο Drive. <em>Ακόμα και χύμα.</em></span><span class="en">Upload the files to one Drive folder. <em>Even unsorted.</em></span></h3>
+      <div class="pile" aria-hidden="true"><span style="--r:-2deg">IMG_4821.JPG</span><span style="--r:1.5deg">VID_20261128.MOV</span><span style="--r:-1deg">WhatsApp Image.jpeg</span><span style="--r:2deg">IMG_4822 (1).JPG</span></div>
+      <p><span class="el">Φωτογραφίες και βίντεο όπως βγήκαν από το κινητό: χωρίς διάλεγμα, χωρίς ονόματα, χωρίς κείμενα. Τα διπλά τα βρίσκουμε εμείς.</span><span class="en">Photos and videos straight from the phone: no picking, no renaming, no captions. We spot the duplicates.</span></p>
+      <p class="only"><span class="el">Η δική σας δουλειά: ένα «ΟΚ» τον μήνα για κάθε πελάτη, σε ένα email.</span><span class="en">Your part: one “OK” a month per client, in one email.</span></p>
+    </div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="we">
+      <p class="lbl2"><span class="el">ΕΜΕΙΣ, ΑΥΤΟΜΑΤΑ</span><span class="en">US, AUTOMATICALLY</span></p>
+      <ol>
+        <li><i>1</i><b><span class="el">ΔΗΜΙΟΥΡΓΙΑ</span><span class="en">CREATION</span></b><span><span class="el">Post, carousel, reel και story με το brand του πελάτη, μαζί με τις λεζάντες.</span><span class="en">Posts, carousels, reels and stories in the client’s brand, captions included.</span></span></li>
+        <li><i>2</i><b><span class="el">ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ</span><span class="en">SCHEDULING</span></b><span><span class="el">Όλος ο μήνας, στις ώρες που είναι online το κοινό του.</span><span class="en">The whole month, at the hours their audience is online.</span></span></li>
+        <li><i>3</i><b><span class="el">ΔΗΜΟΣΙΕΥΣΗ</span><span class="en">PUBLISHING</span></b><span><span class="el">Βγαίνουν μόνα τους σε Instagram και Facebook, με μηνιαία αναφορά για εσάς.</span><span class="en">They go out on their own on Instagram and Facebook, with a monthly report for you.</span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<h2><span class="el">Από αυτό που ανεβαίνει, αυτό που δημοσιεύεται</span><span class="en">From what goes up to what gets published</span></h2>
+<div class="mini">
+  <div class="mx"><span class="fmt">POST</span><p><span class="el">1 φωτογραφία → post με τίτλο και λογότυπο</span><span class="en">1 photo → a post with title and logo</span></p>
+    <div class="pr"><figure class="raw"><img src="img/ex/post-raw.jpg" alt="" loading="lazy" width="520" height="385"><span class="fn">IMG_4821.JPG</span><figcaption><span class="el">ΑΝΕΒΑΙΝΕΙ</span><span class="en">UPLOADED</span></figcaption></figure><div class="to" aria-hidden="true">→</div><figure class="out"><img src="img/ex/post.jpg" alt="Post των Amaze DJs" loading="lazy" width="540" height="675"><figcaption><span class="el">ΔΗΜΟΣΙΕΥΕΤΑΙ</span><span class="en">PUBLISHED</span></figcaption></figure></div></div>
+  <div class="mx"><span class="fmt">CAROUSEL</span><p><span class="el">Φωτογραφίες από ένα event → carousel 7 καρτών</span><span class="en">Photos from an event → a 7-card carousel</span></p>
+    <div class="pr"><figure class="raw"><img src="img/ex/car-raw-1.jpg" alt="" loading="lazy" width="240" height="240"><span class="fn">IMG_5120.JPG</span><figcaption><span class="el">ΑΝΕΒΑΙΝΟΥΝ</span><span class="en">UPLOADED</span></figcaption></figure><div class="to" aria-hidden="true">→</div><figure class="out"><img src="img/ex/car-1.jpg" alt="Carousel της NDT Event Production" loading="lazy" width="540" height="675"><span class="b">1 / 7</span><figcaption><span class="el">ΔΗΜΟΣΙΕΥΕΤΑΙ</span><span class="en">PUBLISHED</span></figcaption></figure></div></div>
+  <div class="mx"><span class="fmt">REEL</span><p><span class="el">Βίντεο από το κινητό → reel με κείμενα και μουσική</span><span class="en">Phone videos → a reel with text and music</span></p>
+    <div class="pr"><figure class="raw"><img src="img/ex/reel-raw-1.jpg" alt="" loading="lazy" width="240" height="240"><span class="fn">VID_20261128.MOV</span><figcaption><span class="el">ΑΝΕΒΑΙΝΟΥΝ</span><span class="en">UPLOADED</span></figcaption></figure><div class="to" aria-hidden="true">→</div><figure class="out tall"><img src="img/ex/reel-cover.jpg" alt="Reel της NDT Event Production" loading="lazy" width="540" height="960"><span class="b">▶ Reel</span><figcaption><span class="el">ΔΗΜΟΣΙΕΥΕΤΑΙ</span><span class="en">PUBLISHED</span></figcaption></figure></div></div>
+  <div class="mx"><span class="fmt">STORY</span><p><span class="el">1 φωτογραφία → story της ημέρας</span><span class="en">1 photo → the day’s story</span></p>
+    <div class="pr"><figure class="raw"><img src="img/ex/story-raw.jpg" alt="" loading="lazy" width="480" height="480"><span class="fn">IMG_5098.JPG</span><figcaption><span class="el">ΑΝΕΒΑΙΝΕΙ</span><span class="en">UPLOADED</span></figcaption></figure><div class="to" aria-hidden="true">→</div><figure class="out tall"><img src="img/ex/story.jpg" alt="Story της NDT Event Production" loading="lazy" width="540" height="960"><figcaption><span class="el">ΔΗΜΟΣΙΕΥΕΤΑΙ</span><span class="en">PUBLISHED</span></figcaption></figure></div></div>
+</div>
+<p class="fine"><span class="el">Αληθινές δημοσιεύσεις, με το brand του κάθε πελάτη και χωρίς το όνομά μας. Ονόματα αρχείων ενδεικτικά. <a href="./#examples" target="_blank" rel="noopener">Όλα τα παραδείγματα, με το reel σε κίνηση →</a></span><span class="en">Real posts, in each client’s brand and without our name. File names are illustrative. <a href="./#examples" target="_blank" rel="noopener">All examples, with the reel playing →</a></span></p>
+
 <h2><span class="el">Τι κερδίζετε</span><span class="en">What you get</span></h2>
 <ul class="ben">
   <li class="el"><b>Χωρίς το όνομά μας</b><span>Στις δημοσιεύσεις, στα προγράμματα και στις αναφορές δεν γράφει πουθενά «okpublisher». Τα προωθείτε στους πελάτες σας όπως είναι.</span></li><li class="en"><b>Without our name</b><span>The posts, programmes and reports never say “okpublisher”. You forward them to your clients as they are.</span></li>
   <li class="el"><b>Εσείς εγκρίνετε</b><span>Το πρόγραμμα κάθε πελάτη έρχεται σε εσάς για ένα ΟΚ τον μήνα. Με τους πελάτες σας δεν επικοινωνούμε ποτέ.</span></li><li class="en"><b>You approve</b><span>Each client’s programme comes to you for one OK a month. We never contact your clients.</span></li>
   <li class="el"><b>Μία χρέωση για όλους</b><span>Μία πληρωμή τον μήνα για όλους τους πελάτες σας, με έκπτωση συνεργάτη στα πακέτα μας. Νέος πελάτης ξεκινά αμέσως.</span></li><li class="en"><b>One charge for all</b><span>One payment a month for all your clients, with a partner discount on our plans. A new client starts right away.</span></li>
-  <li class="el"><b>Από το δικό τους υλικό</b><span>Posts, carousels, reels και stories από τις φωτογραφίες και τα βίντεο του πελάτη, με τα χρώματα και το ύφος του, την ώρα που είναι online το κοινό του.</span></li><li class="en"><b>From their own material</b><span>Posts, carousels, reels and stories from the client’s photos and videos, in their colours and style, at the time their audience is online.</span></li>
+  <li class="el"><b>Αυτόματη δημιουργία και προγραμματισμός</b><span>Posts, carousels, reels και stories από τις φωτογραφίες και τα βίντεο του πελάτη, ακόμα και χύμα, με τα χρώματα και το ύφος του, την ώρα που είναι online το κοινό του.</span></li><li class="en"><b>Automatic creation and scheduling</b><span>Posts, carousels, reels and stories from the client’s photos and videos, even unsorted, in their colours and style, at the time their audience is online.</span></li>
   <li class="el"><b>Δικό σας διαχειριστικό</b><span>Βλέπετε τους πελάτες σας, τι δημοσιεύεται και τι πληρώνετε. Από το κινητό.</span></li><li class="en"><b>Your own dashboard</b><span>See your clients, what is being published and what you pay. From your phone.</span></li>
   <li class="el"><b>Χωρίς δέσμευση</b><span>Χωρίς ελάχιστη διάρκεια και χωρίς κόστος σεταρίσματος. Σταματάτε όποτε θέλετε.</span></li><li class="en"><b>No commitment</b><span>No minimum term and no setup fee. Stop whenever you like.</span></li>
 </ul>
@@ -84,8 +162,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 <ol class="steps">
   <li><b class="n">1</b><div class="el"><h3>Αίτηση</h3><p>Συμπληρώνετε τη φόρμα παρακάτω. Σας απαντάμε μέσα σε 1–2 εργάσιμες.</p></div><div class="en"><h3>Apply</h3><p>Fill in the form below. We reply within 1–2 working days.</p></div></li>
   <li><b class="n">2</b><div class="el"><h3>Πρόσβαση</h3><p>Παίρνετε το δικό σας διαχειριστικό και δικό σας σύνδεσμο για νέους πελάτες.</p></div><div class="en"><h3>Access</h3><p>You get your own dashboard and your own link for new clients.</p></div></li>
-  <li><b class="n">3</b><div class="el"><h3>Πελάτες</h3><p>Για κάθε πελάτη συμπληρώνετε τη φόρμα σεταρίσματος από τον σύνδεσμό σας και μας δίνετε πρόσβαση στη σελίδα του.</p></div><div class="en"><h3>Clients</h3><p>For each client you fill in the setup form from your link and give us access to their page.</p></div></li>
-  <li><b class="n">4</b><div class="el"><h3>Ένα ΟΚ τον μήνα</h3><p>Σας στέλνουμε το πρόγραμμα κάθε πελάτη. Με το ΟΚ σας δημοσιεύεται μόνο του, και κάθε μήνα παίρνετε την αναφορά του.</p></div><div class="en"><h3>One OK a month</h3><p>We send you each client’s programme. With your OK it is published automatically, and every month you get its report.</p></div></li>
+  <li><b class="n">3</b><div class="el"><h3>Πελάτες</h3><p>Για κάθε πελάτη συμπληρώνετε μία φορά τη φόρμα σεταρίσματος από τον σύνδεσμό σας και μας δίνετε πρόσβαση στη σελίδα του.</p></div><div class="en"><h3>Clients</h3><p>For each client you fill in the setup form once from your link and give us access to their page.</p></div></li>
+  <li><b class="n">4</b><div class="el"><h3>Υλικό, χύμα</h3><p>Εσείς ή ο πελάτης ανεβάζετε φωτογραφίες και βίντεο στον φάκελό του στο Drive, όποτε βολεύει, όπως είναι. Τίποτα άλλο.</p></div><div class="en"><h3>Files, unsorted</h3><p>You or the client upload photos and videos to their Drive folder, whenever it suits, as they are. Nothing else.</p></div></li>
+  <li><b class="n">5</b><div class="el"><h3>Ένα ΟΚ τον μήνα</h3><p>Δημιουργούμε αυτόματα το πρόγραμμα κάθε πελάτη (posts, carousels, reels, stories, λεζάντες) και σας το στέλνουμε. Με το ΟΚ σας προγραμματίζεται και δημοσιεύεται μόνο του, και κάθε μήνα παίρνετε την αναφορά του.</p></div><div class="en"><h3>One OK a month</h3><p>We automatically create each client’s programme (posts, carousels, reels, stories, captions) and send it to you. With your OK it is scheduled and published on its own, and every month you get its report.</p></div></li>
 </ol>
 <p class="fine"><span class="el">Δεν περιλαμβάνονται διαφημίσεις, απαντήσεις σε μηνύματα και σχόλια, ή φωτογράφιση. <a href="agency-terms.html">Όροι συνεργασίας</a></span><span class="en">Not included: ads, replies to messages and comments, or photo shoots. <a href="agency-terms.html#en">Partner terms</a> (English translation)</span></p>
 
